@@ -281,6 +281,8 @@ Code: Graphed git `main` (latest commits `9808bca` … `0f5068c`). **Not yet mir
 - **Checkpoint 2**: 10 concepts scored 20–29 out of 35. Picks: #5 Try to Break It at 30s, #1 The Freezer Phone at 30s and #6 Count Before You Buy at 60s, each with the judge's fix.
 - **Scripts page:** https://claude.ai/artifact/8FXXESkf68ngio5TX2YJiS (template in `research/scripts-page-template.html`).
 
+**Data-loss lesson (21 Dec 2026, about 15:36 UTC):** the free Graphed sandbox `sb-build` was recycled minutes after the last scripts finished. Its local Postgres held the whole Loman run, so the 60s *Count Before You Buy* script (passed, 93%) and *The Freezer Phone* v2 (passed after the brand-swap fix, 93%) were lost before they were exported. What survives: the checkpoint files in `research/`, the scripts page (v1 of the two 30s scripts) and all code in Graphed git. **Rule from now on:** never keep run data only in a sandbox. Either deploy (step 7) so runs live in the cloud database, or export each stage's output to this repo (or Graphed storage) as soon as it finishes. The run spent $9.94 in total.
+
 **Cost lesson:** the run cost about $8.3 by the time 2 scripts were done. Over half was wasted on calls that hit output limits (diagnosis 12k, concepts 16k, QA 9k, writer 12k), which have all since been raised. The remainder is up to three write-and-score rounds per script, each carrying about 20k tokens of doctrine. **Next cost work:** prompt caching (Anthropic `cache_control` through OpenRouter) for the doctrine blocks, a fast-model QA pre-check, and per-stage budget estimates shown at each checkpoint.
 
 ## 5. Next steps
