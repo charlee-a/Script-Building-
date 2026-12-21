@@ -7,7 +7,7 @@ Source: Martha Alderson, *The Plot Whisperer Book of Writing Prompts* (2013), wh
 **Hard rules carried over from Alderson:**
 - **The customer is the protagonist, not the product.** The product is the tool, ally or catalyst that lets the customer reclaim something they already had. Alderson: the hero's journey is "not to gain something new but to regain what was lost".
 - **Every beat must serve the plot.** No free-floating mood shots.
-- **Show emotion through body, voice and action**, never by labeling it ("she felt anxious").
+- **Show emotion through body, voice and action**, never by labeling it ("they felt anxious").
 - **Never repeat a beat; deepen it.** A returning character, object or location must reveal something new.
 - **Wait for the second idea.** Discard the first, most obvious answer to any prompt and take the less clichéd one that is still tied to the theme by cause and effect.
 - **Beginnings hook; endings create fans.** Know the ending before writing the hook, because the end is set up in the beginning.
@@ -16,15 +16,11 @@ Source: Martha Alderson, *The Plot Whisperer Book of Writing Prompts* (2013), wh
 
 ## 1. Ad-length mapping of the four energetic markers
 
-Alderson's stories turn on four surges of energy: the End of the Beginning (threshold), the Halfway recommitment, the Crisis (darkest moment) and the Climax. Compress them as follows:
+Alderson's stories turn on four surges of energy: the End of the Beginning (threshold), the Halfway recommitment, the Crisis (darkest moment) and the Climax.
 
-| Runtime | Beginning (ordinary world, goal, flaw) | Middle (struggle, antagonist gains power) | Crisis | Climax and resolution |
-|---|---|---|---|---|
-| 15s | 0–3s hook = moment of change | 3–7s one failed attempt | 7–9s low point (one shot) | 9–15s product-enabled win + CTA |
-| 30s | 0–6s | 6–16s (2 failed attempts, rising stakes) | 16–20s | 20–30s |
-| 60s+ | first ~25% | ~25–65% (recommit at the midpoint) | ~65–75% | final ~25% |
+**Timings live in one place:** use the beat maps in `story-structure.md` §3 (15/30/60/90s, the 150s drama and serials). In short: the beginning takes about 13–23% of runtime depending on length; the crisis sits at about 55–75% for 30s and longer; a 15s ad is a single wave whose crisis fuses with the climax at about 40–60%.
 
-**Scene energy rule ("above or below the line"):** beats where the antagonist or problem controls things carry energy; beats where the customer is calm and in control slow the ad. Keep **at least 70% of pre-climax beats "above the line"**. Put the only calm beat at the resolution.
+**Scene energy rule ("above or below the line"):** beats where the antagonist or problem controls things carry energy; beats where the customer is calm and in control slow the ad. Follow `story-structure.md` §1.3: **at least 75% of runtime above the line**, never two calm beats in a row, and no calm beat longer than about 2s except the post-crisis breath and the closing resolution + CTA.
 
 **Beat sequencing around any big moment:** (1) preparation and anticipation, (2) the event, (3) reaction and aftermath. If there's room for only one, keep the reaction; it carries the emotion.
 
@@ -172,7 +168,7 @@ Purpose: transformation and return. The customer **acts**. The product makes the
 
 ## 11. Format variants
 
-- **AI drama / micro-series ads:** treat each episode as one energetic marker. Episode 1 = B1–B12 ending on the threshold; Episode 2 = middle ending on a cliffhanger; Episode 3 = crisis and climax. Each episode must work on its own: hook, a tension turn, and an unresolved question. The product is introduced as the ally in Episode 2 or 3 and never solves the problem off-screen.
+- **AI drama / micro-series ads:** the concept chooses 3–5 episodes using the splits in `story-structure.md` §3.7, and every episode but the last ends on an energetic marker. Draw the first episode from B1–B12 (ending on the threshold), the middle episodes from the M-prompts (ending on a reversal or the crisis), and the final episode from the C7 and E-prompts. Each episode must work on its own: hook, a tension turn, and an unresolved question. The product appears in every episode (in the background, mentioned, rejected, then used), is taken up as the ally only after the crisis, and never solves the problem off-screen.
 - **Music / song ads:** verse 1 = ordinary world and flaw (B-prompts); pre-chorus = the struggle and failed {old_way} (M3); bridge = the crisis or mirror moment (C4); final chorus = the transformed repeat of the opening line (E2) plus the dream twist (E7). The chorus hook carries the {desire} in plain words.
 - **Testimonial / UGC:** run the full arc in past tense, with the speaker as protagonist: "I used to ___ (B6) … I tried ___ (M3) … the night ___ (C3) … now I ___ (E2)."
 

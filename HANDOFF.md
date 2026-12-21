@@ -34,15 +34,19 @@ These are distilled from the books the user uploaded, in our own words. The book
 
 | File | Source | Content |
 |---|---|---|
-| `knowledge/breakthrough-advertising.md` | Schwartz | Mass desire, a stop-at-first-yes awareness diagnostic (L1–L5), a sophistication classifier that sorts scraped competitor openings into buckets A–E and maps them to stages S1–S5, a **5×5 awareness × sophistication opening matrix** mapped to the spoken, visual and on-screen-text parts of the first 1–3s, the 7 body-copy techniques, a 25-field diagnostic worksheet, a **32-item script QA** (9 critical items; pass mark 26/32 with every critical item passing), failure modes. Parts marked *(added)* are ours, not Schwartz's: platform mechanics, the scraping method, compliance |
+| `knowledge/breakthrough-advertising.md` | Schwartz | Mass desire, a stop-at-first-yes awareness diagnostic (L1–L5), a sophistication classifier that sorts scraped competitor openings into buckets A–E and maps them to stages S1–S5, a **5×5 awareness × sophistication opening matrix** mapped to the spoken, visual and on-screen-text parts of the first 1–3s, the 7 body-copy techniques, a 25-field diagnostic worksheet, a **32-item script QA** (8 critical items; pass mark 26/32 with every critical item passing), failure modes. Parts marked *(added)* are ours, not Schwartz's: platform mechanics, the scraping method, compliance |
 | `knowledge/story-structure.md` | Alderson: *The Plot Whisperer* and *Blockbuster Plots* | The 3 plotlines, energetic markers, the above/below-line tension rule, scene craft, **beat maps for 15/30/60/90s, a 150s micro-drama and a 4-episode serial**, retention rules, the Schwartz × story merged template, 12 ad archetypes, a 26-item Story QA checklist |
 | `knowledge/cashvertising.md` | Whitman | Life-Force 8 plus learned wants (each laddered to Schwartz), the 17 principles, print techniques translated for video, a device → when → beat table, a 22-item Psychology QA scored 0–2 with gate items |
 | `knowledge/story-prompts.md` | Alderson: *Book of Writing Prompts* | A fill-in ideation prompt bank (`{product}`, `{customer}`, `{desire}`…) organized by plot phase and awareness level, plus AI drama and music-ad variants |
 
-Choices the story file made that the user should confirm:
-- The beginning shrinks to about 10–15% of runtime.
-- The crisis comes at about 55–75%.
-- The 4-episode serial split is our own extension; Alderson doesn't cover serials.
+**Knowledge-base decisions (reviewed with the user, 21 Dec 2026):**
+- **Opening share:** the beat maps stay as written. The rule now reads "about 13–23% of runtime by length" (13% at 15s, 23% at 30s, 17% at 60–90s), longer for unaware audiences.
+- **Crisis:** about 55–75% of runtime for 30s and longer. The 30s crisis moved to 16–19s. A 15s ad is a single wave with a fused peak at about 40–60%, so Story QA item 9 doesn't apply to it.
+- **Serials:** 3–5 episodes, chosen by the concept. 4 is the reference split; 3- and 5-episode variants are in `story-structure.md` §3.7. (Serials are our own extension; Alderson doesn't cover them.)
+- **Protagonist:** written as "they" in the knowledge files. Casting is decided per concept from the audience research.
+- **One source of timings:** `story-structure.md` §3. `story-prompts.md` points to it instead of keeping its own table.
+- **Tension rule:** ≥75% of runtime ▲. No ▼ beat longer than about 2s except the post-crisis breath and the closing resolution + CTA.
+- **Items that don't apply count as passes:** Schwartz QA 5 and 10; Story QA 9, 23 and 26.
 
 ---
 
@@ -152,7 +156,7 @@ Each stage writes structured JSON to Postgres. Every claim keeps its **source id
 
 ## 5. Next steps
 
-1. Review all four knowledge files with the user, and confirm the story-timing choices in section 2.
+1. ~~Review all four knowledge files with the user, and confirm the story-timing choices in section 2.~~ **Done 21 Dec 2026** (decisions in section 2).
 2. `graphed clone eveoy-script-studio` (in the Graphed sandbox) and read `packages/engine` and `packages/core/src/studio.ts` to reuse the engine/core/dashboard skeleton. Then scaffold the new project with `graphed init script-builder --yes --account act_01m6emm99qtsc7szhsmn0tpda3`, or copy eveoy's structure.
 3. Test the untested tool refs (organic search, transcripts, comments, Reddit, reviews) with `catalog detail` and one live call each. Record their schemas here.
 4. Build stages 0–4 (research) and run them on Loman. Check that competitor discovery returns Slang AI, Hostie and VoiceBit.
@@ -163,6 +167,6 @@ Each stage writes structured JSON to Postgres. Every claim keeps its **source id
 
 ## 6. Resuming in a new session
 
-Open a new session on this repo (branch `claude/lucid-noether-l6de96`) and say:
+Open a new session on this repo (latest branch: `claude/amazing-hopper-4nttuk`) and say:
 
-> Read HANDOFF.md and the knowledge/ files, then continue from "Next steps" step 1.
+> Read HANDOFF.md and the knowledge/ files, then continue from the first "Next steps" item not marked done.

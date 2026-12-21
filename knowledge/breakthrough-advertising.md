@@ -435,7 +435,7 @@ Fill in every field before scripting. Write "UNKNOWN: needs client input" rather
 
 ## 10. Schwartz Script QA Checklist (yes = 1)
 
-**[C]** marks a critical item: any "no" means rewrite. Pass mark: ≥ 26/32 with every critical item passing.
+**[C]** marks a critical item: any "no" means rewrite. Pass mark: ≥ 26/32 with every critical item passing. Conditional items count as yes when their condition doesn't apply: item 5 unless the audience is L5 or the market is S5, and item 10 at S1.
 
 **Strategy**
 1. [C] Does it serve ONE dominant desire, with every beat supporting it?
