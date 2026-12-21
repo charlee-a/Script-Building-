@@ -252,17 +252,44 @@ graphed dev run --account act_01m6emm99qtsc7szhsmn0tpda3 --project script-builde
 - TikTok ad library matches were 0 for every brand. Keep it best-effort.
 - The model's competitor picks vary a little between runs (Kore.co and Ask Arthur came and went).
 
+## 4c. Stages 5–9 as built (21 Dec 2026)
+
+Code: Graphed git `main` (latest commits `9808bca` … `0f5068c`). **Not yet mirrored into `app/`.**
+
+**Stage order:** intake → competitors → ads → organic → voc → **teardown** → **diagnosis** → *checkpoint 1* → **concepts** → *checkpoint 2* → **scripts** (write + QA + revise) → *checkpoint 3* → done. The teardown runs before the diagnosis because the sophistication read needs the competitor openings classified first.
+- `packages/core/src/knowledge/`: `knowledge/*.md` is bundled into `embedded.ts` (`npm run -w @app/core embed`; the generated file is committed). `kb([[file, ["4.2","6.2",…]]])` returns named sections, so each stage sends only the doctrine it needs.
+- `creative/teardown.ts`:
+  - classifies up to 60 competitor ad openings into Schwartz buckets A–E, with relevance 0–2 (`ads.lead_bucket`, `ads.relevance`), and computes bucket weights by days running;
+  - writes the patterns of winners and outliers to `patterns`, the cross-brand library, in batches of 7.
+- `creative/diagnosis.ts`: the 25-field Schwartz worksheet, the LF8 ladder and a research summary, all citing Q/A/P/O ids. Ids that don't exist are dropped in code. Stored in `runs.diagnosis`.
+- `creative/concepts.ts`: 10 concepts in two batches of 5 (with format hints), then a judge scoring 7 criteria 1–5 (out of 35). Autopilot picks the best concept per format.
+- `creative/checker.ts`: code checks.
+  - Errors fail a script: speaking pace (counting only spoken words) and %/$/× figures not found in the evidence.
+  - Warnings only: total length, tension (≥75% ▲, no two ▼ in a row, ▼ beats no longer than about 2s), crisis position, the brand appearing too early for L4–L5, superlatives.
+- `creative/scripts.ts`:
+  - writes with the beat map for the length and format, then runs the checks;
+  - QA scores the Schwartz 32, Story 25/26 and Psychology 21/22 checklists, with pass marks and critical/★/gate items enforced in code;
+  - revises automatically (`caps.reviseLoops`) and keeps the best version, plus a pace-tightening pass;
+  - the stage is resumable (finished scripts are kept) and isolates failures per script;
+  - also `reviseWithNote` and a `.txt` export.
+- `pipeline.ts`: `runPipeline` stops at each checkpoint in guided mode, and autopilot approves them itself. `approve(run, {notes, picks:[{n, lengths}]})`, `reviseScript`, `recheckRun`.
+- CLI (`packages/jobs/src/research.ts`): `--approve [--notes] [--pick 5:30,6:60]`, `--revise <scriptId> --note`, `--recheck`, `--autopilot`. It writes `research-<run>.md` and `scripts-<run>/*.txt`.
+- `llm.ts` **streams** every call. Long answers had hit a 504 gateway timeout at the Graphed LLM proxy.
+
+**Loman guided run (`2612211220j3xz`).** Checkpoint files are in `research/`:
+- **Checkpoint 1** (approved as is): dominant desire "stop missing phone orders during the rush", S3, cold L4 / warm L3 / retargeting L2, mechanism "Menu-to-Ticket Line".
+- **Checkpoint 2**: 10 concepts scored 20–29 out of 35. Picks: #5 Try to Break It at 30s, #1 The Freezer Phone at 30s and #6 Count Before You Buy at 60s, each with the judge's fix.
+- **Scripts page:** https://claude.ai/artifact/8FXXESkf68ngio5TX2YJiS (template in `research/scripts-page-template.html`).
+
+**Cost lesson:** the run cost about $8.3 by the time 2 scripts were done. Over half was wasted on calls that hit output limits (diagnosis 12k, concepts 16k, QA 9k, writer 12k), which have all since been raised. The remainder is up to three write-and-score rounds per script, each carrying about 20k tokens of doctrine. **Next cost work:** prompt caching (Anthropic `cache_control` through OpenRouter) for the doctrine blocks, a fast-model QA pre-check, and per-stage budget estimates shown at each checkpoint.
+
 ## 5. Next steps
 
 1. ~~Review all four knowledge files with the user, and confirm the story-timing choices in section 2.~~ **Done 21 Dec 2026** (decisions in section 2).
 2. ~~`graphed clone eveoy-script-studio` (in the Graphed sandbox) and read `packages/engine` and `packages/core/src/studio.ts` to reuse the engine/core/dashboard skeleton. Then scaffold the new project with `graphed init script-builder --yes --account act_01m6emm99qtsc7szhsmn0tpda3`, or copy eveoy's structure.~~ **Done 21 Dec 2026.** eveoy findings are in section 3. Project `script-builder` registered and scaffolded (base@0.2.0: `core`, `dashboard`, `jobs` packages and an `example-daily` job to replace). The scaffold is committed as `d2863ce` on the Graphed remote's `main`; nothing is deployed yet. To resume in a fresh sandbox: `graphed clone script-builder --account act_01m6emm99qtsc7szhsmn0tpda3`. Still to do when building stage 0: add `packages/engine` (copy eveoy's `llm.ts`, `config.ts` and the embed tool, and embed `knowledge/*.md`, sent into the sandbox from this repo), and bump `engines.node` to `>=24` for native TypeScript.
 3. ~~Test the untested tool refs (organic search, transcripts, comments, Reddit, reviews) with `catalog detail` and one live call each. Record their schemas here.~~ **Done 21 Dec 2026** (section 3, "More tool refs").
 4. ~~Build stages 0–4 (research) and run them on Loman. Check that competitor discovery returns Slang AI, Hostie and VoiceBit.~~ **Done 21 Dec 2026** (section 4b). Report: `research/loman-ai-2612211220j3xz.md`.
-5. Build stages 5–9 with the knowledge files embedded as the prompt pack. Run guided on Loman and review with the user. Inputs for stage 5 are the run's dossier and its `competitors`, `ads`, `organic_posts` and `voc_quotes` rows. Fold in these lessons from step 4:
-   - **Weigh ads by relevance, not runtime alone.** Owner.com's longest-running ads (180–261 days) are about online ordering, marketing and its "Grader" tool, not AI phones. Score each winning ad's relevance to this product before it counts towards sophistication.
-   - **The big objection is the end customer:** diners say they hang up on AI phone agents ("No one wants to talk to an AI bot"), and owners frame it as hospitality ("why would I put a machine between me and my guests"). The diagnosis must handle it (Redefinition / Concentration).
-   - **Keep the dossier's `unknowns`** (inconsistent site stats: 23% vs 28% phone-revenue lift, setup time, "unlimited" vs 50 concurrent calls) as "needs client data", never as claims.
-   - **Research data is ephemeral:** the sandbox's local Postgres goes when the sandbox stops. Re-run the research (about $0.65, 7 minutes) or deploy (step 7) so the cloud database keeps it.
+5. ~~Build stages 5–9 with the knowledge files embedded as the prompt pack. Run guided on Loman and review with the user.~~ **Built and run 21 Dec 2026** (section 4c). Open items: mirror the new code into `app/`; review the Loman scripts with the user; prompt caching to cut cost.
 6. Delivery: `graphed connect googledocs`, the `.txt` export, the video handoff (inspect the target input formats first).
 7. Worker plus autopilot mode plus per-brand schedules. Deploy. Run autopilot on Loman end to end.
 8. Repo-side Claude Code skill (`.claude/skills/script-builder/`) that can run the same pipeline interactively by calling the deployed app or the Graphed CLI.
