@@ -288,6 +288,16 @@ Code: Graphed git `main` (latest commits `9808bca` … `0f5068c`). **Not yet mir
 - **Reading data:** `graphed --format json databases query --database primary --project script-builder --account … -- "<sql>"` (read-only).
 - Note: `--approve` continues the run inline, so the worker could in theory claim the run in the moment it is `queued`. That window is milliseconds against a 5-minute cron, so it's acceptable for now.
 
+**Dashboard pages (deployed 21 Dec 2026, Graphed git `25d320e`):**
+- `/`: a "New run" form (URL, brand, competitors, country, notes, autopilot), which queues a run for the worker; the runs list links to each run.
+- `/runs/[id]`:
+  - stage chips, a progress log while running, and the checkpoint panel (approve with notes; at checkpoint 2, tick concepts and set lengths);
+  - scripts: timeline, QA bars, beat table, hooks, items needing client data, claims used, failing items, code checks, `.txt` download and "Revise this script" (a background job in the web process);
+  - the scored concepts, the diagnosis and the research highlights.
+- API routes: `POST /api/runs`, `POST /api/runs/[id]/approve`, `GET /api/runs/[id]/scripts/[sid]` (`.txt`), `POST /api/runs/[id]/scripts/[sid]/revise`.
+- Smoke-tested on the built image with `graphed exec` (the image has no curl; use `node -e` with fetch).
+- The free 0.5 GB sandbox can't typecheck the dashboard (out of memory); the deploy build typechecks it.
+
 **Loman cloud re-run `2612211602xi5p`:**
 - **Checkpoint 1:** approved as is. A new read: "keep my team on the guests", S5. See `research/loman-ai-2612211602xi5p-checkpoint-1.md`.
 - **Checkpoint 2:** picks #5 Try to Break It at 30s, #1 Table Five, Take Three at 60s, #4 Count Your Rings at 60s (retargeted to cold), each with the judge's fix.
