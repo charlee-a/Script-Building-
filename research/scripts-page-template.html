@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loman AI scripts</title>
+<meta name="claude:search" content="Three short-form video ad scripts for Loman AI, a restaurant AI phone agent, each shown beat by beat with timing, voiceover, on-screen text, visuals and sound. A timeline shows tension per beat, and scores against three ad-script checklists sit beside it. Pick a script at the top, read it, copy it as plain text. A script review board or shooting script viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#14201d,#e8efec);--mute:light-dark(#55625e,#9fb0aa);--rule:light-dark(#dfe6e3,#24302c);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--card:light-dark(#f4f8f6,#141d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--green);color:#fff;padding:28px 0 30px}
+header .meta{color:var(--lime);font-size:14px;margin:0 0 10px}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:700;max-width:22ch}
+header p.lede{max-width:68ch;color:#d8ece4;margin:14px 0 22px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.tabs a{display:block;text-decoration:none;color:#fff;border:1px solid #3c7a6d;border-radius:10px;padding:10px 14px;min-height:44px;max-width:340px}
+.tabs a b{display:block;font-family:"Inter Tight",sans-serif;font-size:17px}
+.tabs a span{font-size:13px;color:#cfe5dc}
+.tabs a[aria-current=true]{background:var(--lime);color:var(--green);border-color:var(--lime)}
+.tabs a[aria-current=true] span{color:#2f5a50}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.timeline{background:#0b3a32;border-radius:12px;padding:14px}
+.tl-row{display:flex;gap:3px;height:64px;align-items:stretch}
+.tl-row div{border-radius:6px;padding:6px;font-size:12px;line-height:1.2;color:var(--green);background:var(--lime);overflow:hidden;cursor:default}
+.tl-row div.down{background:#7fb3a6;color:#08302a}
+.tl-row div.crisis{background:var(--coral);color:#2a0c06}
+.tl-axis{display:flex;justify-content:space-between;color:#cfe5dc;font-size:13px;margin-top:6px}
+.legend{color:#cfe5dc;font-size:13px;margin-top:8px}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.score{color:#fff}
+.score .lab{display:flex;justify-content:space-between;font-size:14px;color:#d8ece4}
+.score .bar{height:10px;background:#0b3a32;border-radius:6px;margin-top:6px;overflow:hidden}
+.score .bar i{display:block;height:100%;background:var(--lime)}
+.score.fail .bar i{background:var(--coral)}
+.score .big{font-family:"Inter Tight",sans-serif;font-size:30px;font-weight:700}
+main{padding:28px 0 60px}
+section{margin:0 0 36px}
+section h2{font-size:26px;margin:0 0 12px}
+.brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 28px;font-size:15px}
+.brief div b{display:block;color:var(--mute);font-weight:500;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--mute);font-weight:500;font-size:13px;border-bottom:2px solid var(--rule);padding:8px}
+td{border-bottom:1px solid var(--rule);padding:10px 8px;vertical-align:top}
+td.t{white-space:nowrap;font-weight:600}
+td.t small{display:block;color:var(--mute);font-weight:500}
+td.vo{font-size:16px}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 8px;margin-top:4px;background:var(--card);color:var(--ink)}
+.tag.down{background:light-dark(#e2eeea,#1d2a26)}.tag.crisis{background:var(--coral);color:#2a0c06}
+.hooks li,.list li{margin:0 0 10px}
+.hooks q{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.check{border-left:4px solid var(--rule);padding:6px 12px;margin:0 0 8px;background:var(--card);border-radius:0 8px 8px 0;font-size:15px}
+.check.error{border-color:var(--coral)}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.pill.ok{background:var(--lime);color:var(--green)}.pill.no{background:var(--coral);color:#2a0c06}
+.bar-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 18px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--green);color:#fff;cursor:pointer}
+.note{color:var(--mute);font-size:14px}
+.ep{font-family:"Inter Tight",sans-serif;font-size:19px;margin:18px 0 8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.tl-row{height:52px}.tl-row div{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="meta" id="meta">Loman AI · Script Builder run 2612211220j3xz · checkpoint 3</p>
+    <h1 id="title">Two Loman scripts, written and scored</h1>
+    <p class="lede" id="lede">Written from the approved diagnosis and concepts, checked in code (timing, pace, tension, numbers), scored on the Schwartz (32), Story (25) and Psychology (21) checklists, and revised automatically below the pass marks. The third pick, Count Before You Buy (60s), wasn't written: the run reached its $8 cost cap first.</p>
+    <nav class="tabs" id="tabs" aria-label="Scripts"></nav>
+    <div class="timeline" id="timeline"></div>
+    <div class="scores" id="scores"></div>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<script>
+{
+const DATA = /*DATA*/null/*END*/;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = (id) => document.getElementById(id);
+const isDown = (b) => /▼|below|down/i.test(String(b.tension || ""));
+const isCrisis = (b) => /crisis/i.test(String(b.marker || ""));
+const beatsOf = (d) => (Array.isArray(d.episodes) && d.episodes.length ? d.episodes.flatMap((e) => e.beats || []) : d.beats || []);
+
+function plainText(s) {
+  const d = s.data, L = [];
+  L.push(`${DATA.brand} · ${d.title || s.concept.title} · ${s.concept.format} · ${s.length_s}s · v${s.version}`, "");
+  const block = (beats) => beats.forEach((b) => {
+    L.push(`[${b.t0}-${b.t1}s] ${String(b.marker || "").toUpperCase()} ${b.tension || ""}`);
+    if (b.vo) L.push(`  VO/DIALOGUE: ${b.vo}`);
+    if (b.on_screen) L.push(`  ON SCREEN:   ${b.on_screen}`);
+    if (b.visual) L.push(`  VISUAL:      ${b.visual}`);
+    if (b.sfx_music) L.push(`  SOUND:       ${b.sfx_music}`);
+    L.push("");
+  });
+  if (Array.isArray(d.episodes) && d.episodes.length) d.episodes.forEach((e) => { L.push(`--- EPISODE ${e.n}: ${e.title || ""} ---`); block(e.beats || []); });
+  else block(d.beats || []);
+  if (d.hooks?.length) { L.push("ALTERNATIVE HOOKS"); d.hooks.forEach((h, i) => L.push(`${i + 1}. "${h.spoken}" | visual: ${h.visual} | on screen: ${h.on_screen}`)); L.push(""); }
+  if (d.cta) L.push(`CTA: ${d.cta}`);
+  if (d.needs_client_data?.length) L.push("", "Needs client data:", ...d.needs_client_data.map((x) => `- ${x}`));
+  return L.join("\n");
+}
+
+function render() {
+  const n = Math.max(1, Math.min(DATA.scripts.length, Number((location.hash.match(/^#script-(\d+)$/) || [])[1]) || 1));
+  const s = DATA.scripts[n - 1], d = s.data, c = s.concept, q = s.score;
+  $("tabs").innerHTML = DATA.scripts.map((x, i) => `<a href="#script-${i + 1}" aria-current="${i + 1 === n}"><b>${esc(x.data.title || x.concept.title)}</b><span>${esc(x.concept.format)} · ${x.length_s}s · ${x.passed ? "passed QA" : "below the bar"}</span></a>`).join("");
+  const beats = beatsOf(d), end = Math.max(1, ...beats.map((b) => Number(b.t1) || 0));
+  $("timeline").innerHTML = `<div class="tl-row">${beats.map((b) => `<div class="${isCrisis(b) ? "crisis" : isDown(b) ? "down" : ""}" style="flex:${Math.max(0.5, (b.t1 - b.t0))}" title="${esc(b.t0 + "-" + b.t1 + "s " + (b.marker || ""))}">${esc(b.marker || "")}</div>`).join("")}</div>
+    <div class="tl-axis"><span>0s</span><span>${end}s${beats.length !== (d.beats || []).length ? " across episodes" : ""}</span></div>
+    <div class="legend">Light: above the line (tension rising) · Grey-green: below the line · Coral: the crisis</div>`;
+  const bar = (label, sc, need) => `<div class="score ${sc.pass ? "" : "fail"}"><div class="lab"><span>${label}</span><span>${sc.pass ? "pass" : "below pass"}</span></div><div class="big">${sc.score}/${sc.max}</div><div class="bar"><i style="width:${Math.round((sc.score / sc.max) * 100)}%"></i></div><div class="lab"><span>${esc(need)}</span></div></div>`;
+  $("scores").innerHTML = q ? [
+    bar("Schwartz", q.schwartz, `pass ≥26 + all critical${q.schwartz.critical_failed?.length ? " · failed: " + q.schwartz.critical_failed.join(", ") : ""}`),
+    bar("Story", q.story, `pass ≥${q.story.needed} + all ★${q.story.star_failed?.length ? " · failed: " + q.story.star_failed.join(", ") : ""}`),
+    bar("Psychology", q.psychology, `pass ≥75% + all gates${q.psychology.gates_failed?.length ? " · failed: " + q.psychology.gates_failed.join(", ") : ""}`),
+  ].join("") : "";
+
+  const row = (b) => `<tr><td class="t">${esc(b.t0)}–${esc(b.t1)}s<small>${esc(b.marker || "")}</small><span class="tag ${isCrisis(b) ? "crisis" : isDown(b) ? "down" : ""}">${esc(b.tension || "")}</span></td><td class="vo">${esc(b.vo)}</td><td>${esc(b.on_screen)}</td><td>${esc(b.visual)}</td><td>${esc(b.sfx_music)}</td></tr>`;
+  const table = (bs) => `<div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Spoken</th><th>On screen</th><th>Visual</th><th>Sound</th></tr></thead><tbody>${bs.map(row).join("")}</tbody></table></div>`;
+  const beatsHtml = Array.isArray(d.episodes) && d.episodes.length
+    ? d.episodes.map((e) => `<h3 class="ep">Episode ${esc(e.n)}: ${esc(e.title)}</h3>${table(e.beats || [])}${e.cliffhanger ? `<p class="note">Cliffhanger: ${esc(e.cliffhanger)}</p>` : ""}`).join("")
+    : table(d.beats || []);
+  const brief = d.brief || {};
+  const checks = (s.checks || []).filter((x) => x.level !== "info");
+  $("main").innerHTML = `
+  <section>
+    <div class="bar-actions"><span class="pill ${s.passed ? "ok" : "no"}">${s.passed ? "Passed all three checklists" : "Below the bar on at least one checklist"}</span><button id="copy" type="button">Copy script as text</button><span class="note" id="copied" aria-live="polite"></span></div>
+    <h2>${esc(d.title || c.title)}</h2>
+    <p class="note">${esc(c.format)} · ${s.length_s}s · ${esc(c.audience)} · ${esc(c.matrix_cell)} · version ${s.version}</p>
+    <div class="brief">
+      <div><b>Desire</b>${esc(c.desire || brief.desire)}</div>
+      <div><b>Central claim</b>${esc(c.central_claim)}</div>
+      <div><b>Theme</b>${esc(brief.theme || c.theme)}</div>
+      <div><b>Protagonist</b>${esc(brief.protagonist)}</div>
+      <div><b>Antagonists</b>${esc(brief.antagonists)}</div>
+      <div><b>Product role</b>${esc(brief.product_role)}</div>
+    </div>
+  </section>
+  <section><h2>Beat by beat</h2>${beatsHtml}</section>
+  ${d.lyrics?.sections ? `<section><h2>Lyrics</h2>${d.lyrics.sections.map((x) => `<p><b>${esc(x.name)}</b><br>${(x.lines || []).map(esc).join("<br>")}</p>`).join("")}</section>` : ""}
+  <section class="two">
+    <div><h2>Alternative hooks</h2><ol class="hooks">${(d.hooks || []).map((h) => `<li><q>${esc(h.spoken)}</q><br><span class="note">Visual: ${esc(h.visual)} · On screen: ${esc(h.on_screen)}${h.pattern ? ` · pattern ${esc(h.pattern)}` : ""}</span></li>`).join("")}</ol>${d.cta ? `<p><b>CTA:</b> ${esc(d.cta)}</p>` : ""}</div>
+    <div><h2>Before it runs</h2>
+      ${(d.needs_client_data || []).length ? `<p><b>Needs client data</b></p><ul class="list">${d.needs_client_data.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${(d.claims_used || []).length ? `<p><b>Claims used</b></p><ul class="list">${d.claims_used.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    </div>
+  </section>
+  <section class="two">
+    <div><h2>QA: top fixes</h2>${(s.top_fixes || []).length ? `<ol class="list">${s.top_fixes.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : `<p class="note">None listed.</p>`}
+      ${(s.failing || []).length ? `<p><b>Checklist items below full marks</b></p>${s.failing.map((x) => `<div class="check ${/CRITICAL|Schwartz (1|2|3|4|7|8|18|31):/.test(x) ? "error" : ""}">${esc(x)}</div>`).join("")}` : ""}</div>
+    <div><h2>Checks in code</h2>${checks.length ? checks.map((x) => `<div class="check ${x.level === "error" ? "error" : ""}">${esc(x.level)}: ${esc(x.text)}</div>`).join("") : `<p class="note">No warnings.</p>`}</div>
+  </section>
+  ${d.production_notes ? `<section><h2>Production notes</h2><p>${esc(d.production_notes)}</p></section>` : ""}`;
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(plainText(s)); $("copied").textContent = "Copied."; }
+    catch { $("copied").textContent = "Copy isn't allowed here; select the table instead."; }
+  });
+}
+addEventListener("hashchange", render);
+addEventListener("claude:export", (e) => e.detail.setRows("#main", DATA.scripts.flatMap((s) => beatsOf(s.data).map((b) => ({ Script: s.data.title || s.concept.title, Length: s.length_s + "s", Time: `${b.t0}-${b.t1}s`, Beat: b.marker || "", Tension: b.tension || "", Spoken: b.vo || "", "On screen": b.on_screen || "", Visual: b.visual || "", Sound: b.sfx_music || "" })))));
+if (DATA) render(); else $("main").textContent = "No scripts yet.";
+}
+</script>
+</body>
+</html>
