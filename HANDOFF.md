@@ -34,7 +34,7 @@ These are distilled from the books the user uploaded, in our own words. The book
 
 | File | Source | Content |
 |---|---|---|
-| `knowledge/breakthrough-advertising.md` | Schwartz | Mass desire, the 5 awareness levels, the 5 sophistication stages (with signals to look for in scraped competitor ads), headline-to-hook rules, the 7 body-copy techniques, a diagnostic worksheet, a QA checklist, failure modes |
+| `knowledge/breakthrough-advertising.md` | Schwartz | Mass desire, a stop-at-first-yes awareness diagnostic (L1–L5), a sophistication classifier that sorts scraped competitor openings into buckets A–E and maps them to stages S1–S5, a **5×5 awareness × sophistication opening matrix** mapped to the spoken, visual and on-screen-text parts of the first 1–3s, the 7 body-copy techniques, a 25-field diagnostic worksheet, a **32-item script QA** (9 critical items; pass mark 26/32 with every critical item passing), failure modes. Parts marked *(added)* are ours, not Schwartz's: platform mechanics, the scraping method, compliance |
 | `knowledge/story-structure.md` | Alderson: *The Plot Whisperer* and *Blockbuster Plots* | The 3 plotlines, energetic markers, the above/below-line tension rule, scene craft, **beat maps for 15/30/60/90s, a 150s micro-drama and a 4-episode serial**, retention rules, the Schwartz × story merged template, 12 ad archetypes, a 26-item Story QA checklist |
 | `knowledge/cashvertising.md` | Whitman | Life-Force 8 plus learned wants (each laddered to Schwartz), the 17 principles, print techniques translated for video, a device → when → beat table, a 22-item Psychology QA scored 0–2 with gate items |
 | `knowledge/story-prompts.md` | Alderson: *Book of Writing Prompts* | A fill-in ideation prompt bank (`{product}`, `{customer}`, `{desire}`…) organized by plot phase and awareness level, plus AI drama and music-ad variants |
@@ -152,7 +152,7 @@ Each stage writes structured JSON to Postgres. Every claim keeps its **source id
 
 ## 5. Next steps
 
-1. Wait for or verify `knowledge/breakthrough-advertising.md` (it was still being finalized at handoff), then review all four knowledge files.
+1. Review all four knowledge files with the user, and confirm the story-timing choices in section 2.
 2. `graphed clone eveoy-script-studio` (in the Graphed sandbox) and read `packages/engine` and `packages/core/src/studio.ts` to reuse the engine/core/dashboard skeleton. Then scaffold the new project with `graphed init script-builder --yes --account act_01m6emm99qtsc7szhsmn0tpda3`, or copy eveoy's structure.
 3. Test the untested tool refs (organic search, transcripts, comments, Reddit, reviews) with `catalog detail` and one live call each. Record their schemas here.
 4. Build stages 0–4 (research) and run them on Loman. Check that competitor discovery returns Slang AI, Hostie and VoiceBit.
