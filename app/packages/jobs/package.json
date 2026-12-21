@@ -1,0 +1,13 @@
+{
+  "name": "@app/jobs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "research": "tsx src/research.ts",
+    "job:worker": "tsx src/worker.ts"
+  },
+  "dependencies": {
+    "@app/core": "*"
+  }
+}

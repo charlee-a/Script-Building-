@@ -19,7 +19,7 @@ Read this file first in any new session. It holds every decision made so far, wh
 | 7 | Deliverables | A **published brief page** (the app's run page, behind the Graphed login) plus **Google Docs** through Graphed's `googledocs` connection |
 | 8 | First test product | **https://loman.ai/** |
 | 9 | Own ad-account data in the warehouse | **Parked for now.** Note: the warehouse read-only user returned "not ready" when tested |
-| 10 | Where the app code lives | **The Graphed project's git** (`graphed.code.storage/act_01m6emm99qtsc7szhsmn0tpda3/script-builder.git`, branch `main`) is the source of truth and the deploy source. Build and test in the Graphed sandbox (`mcp__Graphed__run`, sandbox `script-builder`), **commit and push to the `graphed` remote often** (sandbox files are wiped after 15 idle minutes). Mirror the app into this repo's `app/` folder at milestones. This repo keeps `knowledge/`, HANDOFF.md and the Claude Code skill |
+| 10 | Where the app code lives | **The Graphed project's git** (`graphed.code.storage/act_01m6emm99qtsc7szhsmn0tpda3/script-builder.git`, branch `main`) is the source of truth and the deploy source. Build and test in the Graphed sandbox (`mcp__Graphed__run`, sandbox `script-builder`), **commit and push to the Graphed remote often** (named `graphed` after `graphed init`, `origin` after `graphed clone`) (sandbox files are wiped after 15 idle minutes). Mirror the app into this repo's `app/` folder at milestones. This repo keeps `knowledge/`, HANDOFF.md and the Claude Code skill |
 
 Doctrine hierarchy (the user's own framing):
 1. **Breakthrough Advertising (Schwartz)** is the primary guide. Desire can't be created, only channelled.
@@ -208,13 +208,61 @@ Each stage writes structured JSON to Postgres. Every claim keeps its **source id
 
 ---
 
+## 4b. The app as built (stages 0–4, 21 Dec 2026)
+
+Code: the Graphed project `script-builder` (Graphed git `main`, mirrored in this repo's `app/`; see `app/MIRROR.md`). Nothing is deployed yet.
+
+**How to run it (Graphed sandbox).**
+```bash
+graphed clone script-builder --account act_01m6emm99qtsc7szhsmn0tpda3 && cd script-builder   # remote is "origin"
+apt-get install -y postgresql && service postgresql start                                    # local DB for dev
+su postgres -c "psql -c \"ALTER USER postgres PASSWORD 'postgres'\" && createdb app"
+cp .env.example .env && npm install && npm run db:migrate
+graphed dev run --account act_01m6emm99qtsc7szhsmn0tpda3 --project script-builder -- \
+  npm run research -- --url https://loman.ai/ --brand "Loman AI" --brief '{"competitors":["Slang AI","Hostie","VoiceBit"]}'
+# resume or redo stages: npm run research -- --run <id> --only competitors,ads ; report: --report <id>
+```
+`graphed dev run` injects the Graphed token, so tools and the LLM proxy work before deploy. The free sandbox (0.5 vCPU) is slow while a run is going: poll with short commands and run long ones with `nohup … &`.
+
+**Layout** (`packages/core/src/`):
+- `llm.ts`: `chatJSON` through Graphed's OpenRouter proxy. Two tiers: `smart` = `LLM_MODEL` (default `anthropic/claude-opus-5.5`) for the dossier and competitor picks; `fast` = `LLM_MODEL_FAST` (default `anthropic/claude-sonnet-5.5`) for queries, triage and quote extraction. A `Meter` tracks LLM USD plus tool credits, against a per-run cap (`usdCap`, default $8).
+- `graphed.ts`: `tool()` / `tryTool()` wrap `g.tools.run` with a credit estimate per call, one retry on network errors, and failure logging. `pool()` limits concurrency to 3.
+- `research/`: `intake.ts` (stage 0), `competitors.ts` (1), `ads.ts` (2), `organic.ts` (3), `voc.ts` (4), `util.ts` (parsers, the verbatim check, name matching, ad scoring), `report.ts` (markdown report), `ctx.ts` (`DEFAULT_CAPS`, stage context, logger).
+- `pipeline.ts`: `createRun`, `claimRun` (lease, `FOR UPDATE SKIP LOCKED`, 15 min), `runResearch` (skips finished stages, cleans and re-runs the rest; ends with status `paused` at stage `diagnosis` until stage 5 exists).
+- Schema (`migrations/0001_init.ts`): `brands` (profile jsonb: voice, cant_claim, never_say, winners, losers, notes, optional `meta_page_id` to pin the brand's page), `runs`, `run_log`, `competitors`, `ads`, `organic_posts`, `voc_quotes`.
+- `packages/jobs`: `research.ts` (CLI), `worker.ts` (cron `*/5`, claims one run, `retries: 0`). The dashboard home page lists runs.
+
+**What each stage does.**
+0. Serper `site:` search finds up to 5 key pages; `exa:contents` reads them; the model writes the dossier. Claims are kept only if their quote is word for word on the page they cite.
+1. Meta keyword ad search (grouped by advertiser) + `exa:search` + brief-named competitors → the model picks direct and adjacent competitors → each mined one's Meta page is resolved. Strict matching: an Instagram handle equal to the domain, or an exact name.
+2. Active Meta ads per brand (2 pages) → days running, variants (`max(collation_count, same-copy group)`), tier (30d winner / 60d strong), score `min(days,180) × (1 + 0.35·log2 variants)`. **Domain guard:** if a page's ads never link to the competitor's domain, the page is rejected. Top winning video ads are transcribed (one per idea, 4 per brand, 24 total), with Whisper as a fallback for ads ≤120s. TikTok ad library ads are kept only on an exact advertiser-name match.
+3. The model plans 3 queries per platform → TikTok, YouTube and Instagram searches → the model triages relevance → creator medians for the top 12 relevant creators → keep posts ≥5× median → transcribe up to 8.
+4. Reddit (4 queries → triage → 6 threads), review pages (Serper "<name> reviews" for the brand and the top 2 competitors, filtered to G2, Capterra, Trustpilot and similar → `exa:contents`), comments on the top 4 outliers, and Google reviews of the buyer's own businesses when the buyer is local. The model extracts quotes and **code keeps only verbatim ones**.
+
+**Loman results (run `2612211220j3xz`).**
+- Competitors found: Hostie, Slang AI, VoiceBit, Owner.com, Sadie and Maple (mined), plus others listed.
+- Ads: 181 active Meta ads; 67 winners; 15 transcribed. Owner.com has 23 strong ads.
+- Organic: 155 posts → 44 relevant → 5 outliers (best: a pizza shop's "types of calls you get" TikTok at 65× its creator's median).
+- Voice of customer: 62 verbatim quotes, none dropped by the check.
+- Cost: a fresh run is about $0.65 (LLM ≈ $0.45, tools ≈ 19 credits) and takes about 6 minutes.
+
+**Known issues / next fixes.**
+- Maple's real Meta page wasn't found: name search returned "The Maple" (a newsletter), and the domain guard rightly rejected it. Fixes to consider: Meta search by domain, or pinning pages per competitor.
+- Sadie has no domain, so the guard can't check its page.
+- TikTok ad library matches were 0 for every brand. Keep it best-effort.
+- The model's competitor picks vary a little between runs (Kore.co and Ask Arthur came and went).
+
 ## 5. Next steps
 
 1. ~~Review all four knowledge files with the user, and confirm the story-timing choices in section 2.~~ **Done 21 Dec 2026** (decisions in section 2).
-2. ~~`graphed clone eveoy-script-studio` (in the Graphed sandbox) and read `packages/engine` and `packages/core/src/studio.ts` to reuse the engine/core/dashboard skeleton. Then scaffold the new project with `graphed init script-builder --yes --account act_01m6emm99qtsc7szhsmn0tpda3`, or copy eveoy's structure.~~ **Done 21 Dec 2026.** eveoy findings are in section 3. Project `script-builder` registered and scaffolded (base@0.2.0: `core`, `dashboard`, `jobs` packages and an `example-daily` job to replace). The scaffold is committed as `d2863ce` on the `graphed` remote's `main`; nothing is deployed yet. To resume in a fresh sandbox: `graphed clone script-builder --account act_01m6emm99qtsc7szhsmn0tpda3`. Still to do when building stage 0: add `packages/engine` (copy eveoy's `llm.ts`, `config.ts` and the embed tool, and embed `knowledge/*.md`, sent into the sandbox from this repo), and bump `engines.node` to `>=24` for native TypeScript.
+2. ~~`graphed clone eveoy-script-studio` (in the Graphed sandbox) and read `packages/engine` and `packages/core/src/studio.ts` to reuse the engine/core/dashboard skeleton. Then scaffold the new project with `graphed init script-builder --yes --account act_01m6emm99qtsc7szhsmn0tpda3`, or copy eveoy's structure.~~ **Done 21 Dec 2026.** eveoy findings are in section 3. Project `script-builder` registered and scaffolded (base@0.2.0: `core`, `dashboard`, `jobs` packages and an `example-daily` job to replace). The scaffold is committed as `d2863ce` on the Graphed remote's `main`; nothing is deployed yet. To resume in a fresh sandbox: `graphed clone script-builder --account act_01m6emm99qtsc7szhsmn0tpda3`. Still to do when building stage 0: add `packages/engine` (copy eveoy's `llm.ts`, `config.ts` and the embed tool, and embed `knowledge/*.md`, sent into the sandbox from this repo), and bump `engines.node` to `>=24` for native TypeScript.
 3. ~~Test the untested tool refs (organic search, transcripts, comments, Reddit, reviews) with `catalog detail` and one live call each. Record their schemas here.~~ **Done 21 Dec 2026** (section 3, "More tool refs").
-4. Build stages 0–4 (research) and run them on Loman. Check that competitor discovery returns Slang AI, Hostie and VoiceBit.
-5. Build stages 5–9 with the knowledge files embedded as the prompt pack. Run guided on Loman and review with the user.
+4. ~~Build stages 0–4 (research) and run them on Loman. Check that competitor discovery returns Slang AI, Hostie and VoiceBit.~~ **Done 21 Dec 2026** (section 4b). Report: `research/loman-ai-2612211220j3xz.md`.
+5. Build stages 5–9 with the knowledge files embedded as the prompt pack. Run guided on Loman and review with the user. Inputs for stage 5 are the run's dossier and its `competitors`, `ads`, `organic_posts` and `voc_quotes` rows. Fold in these lessons from step 4:
+   - **Weigh ads by relevance, not runtime alone.** Owner.com's longest-running ads (180–261 days) are about online ordering, marketing and its "Grader" tool, not AI phones. Score each winning ad's relevance to this product before it counts towards sophistication.
+   - **The big objection is the end customer:** diners say they hang up on AI phone agents ("No one wants to talk to an AI bot"), and owners frame it as hospitality ("why would I put a machine between me and my guests"). The diagnosis must handle it (Redefinition / Concentration).
+   - **Keep the dossier's `unknowns`** (inconsistent site stats: 23% vs 28% phone-revenue lift, setup time, "unlimited" vs 50 concurrent calls) as "needs client data", never as claims.
+   - **Research data is ephemeral:** the sandbox's local Postgres goes when the sandbox stops. Re-run the research (about $0.65, 7 minutes) or deploy (step 7) so the cloud database keeps it.
 6. Delivery: `graphed connect googledocs`, the `.txt` export, the video handoff (inspect the target input formats first).
 7. Worker plus autopilot mode plus per-brand schedules. Deploy. Run autopilot on Loman end to end.
 8. Repo-side Claude Code skill (`.claude/skills/script-builder/`) that can run the same pipeline interactively by calling the deployed app or the Graphed CLI.
