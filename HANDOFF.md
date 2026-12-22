@@ -97,7 +97,7 @@ Choices the story file made that the user should confirm:
 
 ---
 
-## 4. Pipeline design (to build)
+## 4. Pipeline design (now built: see section 5)
 
 Each stage writes structured JSON to Postgres. Every claim keeps its **source id** (ad id, video URL, thread URL), and quotes are checked word for word against their source in code (the eveoy pattern).
 
@@ -150,19 +150,64 @@ Each stage writes structured JSON to Postgres. Every claim keeps its **source id
 
 ---
 
-## 5. Next steps
+## 5. The app: built and deployed (status 22 Dec 2026)
 
-1. Review all four knowledge files with the user, and confirm the story-timing choices in section 2.
-2. `graphed clone eveoy-script-studio` (in the Graphed sandbox) and read `packages/engine` and `packages/core/src/studio.ts` to reuse the engine/core/dashboard skeleton. Then scaffold the new project with `graphed init script-builder --yes --account act_01m6emm99qtsc7szhsmn0tpda3`, or copy eveoy's structure.
-3. Test the untested tool refs (organic search, transcripts, comments, Reddit, reviews) with `catalog detail` and one live call each. Record their schemas here.
-4. Build stages 0–4 (research) and run them on Loman. Check that competitor discovery returns Slang AI, Hostie and VoiceBit.
-5. Build stages 5–9 with the knowledge files embedded as the prompt pack. Run guided on Loman and review with the user.
-6. Delivery: `graphed connect googledocs`, the `.txt` export, the video handoff (inspect the target input formats first).
-7. Worker plus autopilot mode plus per-brand schedules. Deploy. Run autopilot on Loman end to end.
-8. Repo-side Claude Code skill (`.claude/skills/script-builder/`) that can run the same pipeline interactively by calling the deployed app or the Graphed CLI.
+**Where the code lives:** the Graphed project **`script-builder`**, not this GitHub repo. Its git remote is
+`https://graphed.code.storage/act_01m6emm99qtsc7szhsmn0tpda3/script-builder.git`, and every deploy pushes to it.
+- To work on it, run `graphed clone script-builder sbc --account act_01m6emm99qtsc7szhsmn0tpda3` in the Graphed MCP sandbox.
+- **Commit and push after every change.** The sandbox wipes its files after 15 idle minutes, and worker restarts have lost uncommitted files.
+- The app's `README.md` describes the pipeline and its layout. This container can't reach `api.graphed.com`, so the code isn't mirrored here.
 
-## 6. Resuming in a new session
+**Live dashboard:** `https://svc-d6n9k81pyrv7t4qy.graphed.cloud`. It is private behind the Graphed login, for members of the account.
+
+**Stack:** this is a Graphed `base` scaffold.
+- An npm workspace with three packages:
+  - `packages/core`: Kysely + Postgres. Domain logic sits in `research/`, `creative/` and `delivery/`.
+  - `packages/jobs`: the `worker` cron job, which runs every 5 minutes with a lease.
+  - `packages/dashboard`: Next.js with shadcn.
+- The knowledge files are embedded at build time.
+- LLM calls go through the Graphed OpenRouter proxy to `anthropic/claude-opus-5.5`, with a faster model for cheap calls.
+- Cost cap: $8 per run (`caps.usdCap`).
+
+**Stages:**
+`intake → competitors → ads → organic → voc → teardown → diagnosis [cp1] → concepts [cp2] → scripts [cp3] → deliver`.
+- Each stage is resumable.
+- In `guided` mode the run stops at cp1, cp2 and cp3. In `autopilot` mode it approves them itself.
+
+**Delivery (stage 10):**
+- The client brief at `/runs/<id>/brief`, also downloadable as `.md`.
+- A Google Doc of the brief, created through the account's `googledocs` connection (already connected; tool `googledocs:GOOGLEDOCS_CREATE_DOCUMENT_MARKDOWN`).
+- One **production handoff package** per script. An LLM matches each script to a locked Graphed video style (`human-ugc`, `street-interview`, `fruit-kitchen`, `storybook-clay`, `crochet-cozy`, `retro-rpg`, or `custom`). Each package includes a ready-to-paste Claude Code command.
+- A `.txt` per script.
+
+**Brands** (`/brands`):
+- A profile per brand: voice, claims we can't make, words it never says, past winners and losers, notes. Every run reads it.
+- An autopilot **schedule** per brand: off, weekly, every 2 weeks or monthly, in autopilot or guided mode. The `worker` job queues due runs.
+- A "start a run now" button.
+
+**First Loman run** (`2612211602xi5p`, guided):
+- It went through every stage up to checkpoint 3, where it is waiting for the user's approval.
+- Cost $6.47 (LLM $6.26, tools 20 credits).
+- Output:
+  - 14 competitors, 172 ads, 138 organic posts and 85 verified quotes.
+  - 14 patterns and 10 concepts.
+  - 3 scripts: 2 passed QA and 1 was below the bar after 3 versions.
+- Delivery was tested on it directly (the checkpoint status was left alone): a 25k-character brief, a Google Doc, and 3 handoffs (1 `fruit-kitchen`, 2 `human-ugc`), for $0.02.
+
+**Known platform issues:**
+- `scrapecreators:v1/reddit/search` sometimes fails with "Could not preserve Reddit search post body". Short queries work.
+- The TikTok ad-library keyword search is noisy.
+
+## 6. Next steps
+
+1. The user reviews the Loman run on the dashboard and approves checkpoint 3. That runs delivery for real.
+2. Run Loman once in **autopilot** end to end (Brands → Loman → "Save and start a run now") and compare it with the guided run.
+3. Review the four knowledge files and the story-timing choices in section 2 with the user.
+4. Optional: open a ticket about the Reddit search failure (`graphed tickets open`). Mirror the app code to GitHub if `api.graphed.com` is ever allowed from this container.
+5. Optional: a repo-side Claude Code skill that drives the deployed app.
+
+## 7. Resuming in a new session
 
 Open a new session on this repo (branch `claude/lucid-noether-l6de96`) and say:
 
-> Read HANDOFF.md and the knowledge/ files, then continue from "Next steps" step 1.
+> Read HANDOFF.md, clone the `script-builder` Graphed project in the Graphed sandbox, and continue from "Next steps".
