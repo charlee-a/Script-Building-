@@ -185,14 +185,18 @@ Each stage writes structured JSON to Postgres. Every claim keeps its **source id
 - An autopilot **schedule** per brand: off, weekly, every 2 weeks or monthly, in autopilot or guided mode. The `worker` job queues due runs.
 - A "start a run now" button.
 
-**First Loman run** (`2612211602xi5p`, guided):
-- It went through every stage up to checkpoint 3, where it is waiting for the user's approval.
-- Cost $6.47 (LLM $6.26, tools 20 credits).
+**First Loman run** (`2612211602xi5p`, guided): **done and delivered.**
+- Research to scripts cost $6.47 (LLM $6.26, tools 20 credits).
 - Output:
   - 14 competitors, 172 ads, 138 organic posts and 85 verified quotes.
   - 14 patterns and 10 concepts.
   - 3 scripts: 2 passed QA and 1 was below the bar after 3 versions.
-- Delivery was tested on it directly (the checkpoint status was left alone): a 25k-character brief, a Google Doc, and 3 handoffs (1 `fruit-kitchen`, 2 `human-ugc`), for $0.02.
+- Checkpoint 3 was approved from the command line (`cli`, 22 Dec 10:20 UTC).
+- The worker then ran `deliver` in 16s for $0.02. Outputs:
+  - the brief;
+  - 3 handoffs (1 `fruit-kitchen`, 2 `human-ugc`);
+  - Google Doc https://docs.google.com/document/d/1XOZV4BWGiq99uU9vvYrXwxDEPHZl4V9-d7Xaxgjw0ZU/edit
+- An earlier direct test of delivery left a second copy of the doc in Drive (`1X6RHAAR2DdLCP6GGlmel4cboIzU4pRYaadfrkKvK854`). It can be deleted.
 
 **Known platform issues:**
 - `scrapecreators:v1/reddit/search` sometimes fails with "Could not preserve Reddit search post body". Short queries work.
@@ -200,7 +204,7 @@ Each stage writes structured JSON to Postgres. Every claim keeps its **source id
 
 ## 6. Next steps
 
-1. The user reviews the Loman run on the dashboard and approves checkpoint 3. That runs delivery for real.
+1. The user reviews the Loman brief, Google Doc and handoff packages. Optionally build one video from a handoff package with its style skill.
 2. Run Loman once in **autopilot** end to end (Brands → Loman → "Save and start a run now") and compare it with the guided run.
 3. Review the four knowledge files and the story-timing choices in section 2 with the user.
 4. Optional: open a ticket about the Reddit search failure (`graphed tickets open`). Mirror the app code to GitHub if `api.graphed.com` is ever allowed from this container.
