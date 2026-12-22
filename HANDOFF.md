@@ -302,7 +302,8 @@ Code: Graphed git `main` (latest commits `9808bca` … `0f5068c`). **Not yet mir
 - **Checkpoint 1:** approved as is. A new read: "keep my team on the guests", S5. See `research/loman-ai-2612211602xi5p-checkpoint-1.md`.
 - **Checkpoint 2:** picks #5 Try to Break It at 30s, #1 Table Five, Take Three at 60s, #4 Count Your Rings at 60s (retargeted to cold), each with the judge's fix.
 - **Scripts:** Table Five 96% passed, Try to Break It 92% passed. Count Your Rings 94% fails critical Schwartz 18: a parking claim that isn't in the dossier, so swap it to "directions" or confirm it.
-- **Now:** waiting at checkpoint 3. Cost $6.02 (scripts $3.88).
+- **Count Your Rings v2** (parking swapped for directions) passes 94%: Schwartz 32/32, Story 23/25, Psychology 38/42. Cost $0.45.
+- **Checkpoint 3 approved by the user on 22 Dec 2026. The run is done**, with all three scripts passing. Total cost $6.47.
 - **Page:** https://claude.ai/artifact/8FXXESkf68ngio5TX2YJiS (v2). Source: `research/loman-ai-2612211602xi5p-scripts.html`.
 
 **Data-loss lesson (21 Dec 2026, about 15:36 UTC):** the free Graphed sandbox `sb-build` was recycled minutes after the last scripts finished. Its local Postgres held the whole Loman run, so the 60s *Count Before You Buy* script (passed, 93%) and *The Freezer Phone* v2 (passed after the brand-swap fix, 93%) were lost before they were exported. What survives: the checkpoint files in `research/`, the scripts page (v1 of the two 30s scripts) and all code in Graphed git. **Rule from now on:** never keep run data only in a sandbox. Either deploy (step 7) so runs live in the cloud database, or export each stage's output to this repo (or Graphed storage) as soon as it finishes. The run spent $9.94 in total.
