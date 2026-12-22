@@ -4,6 +4,8 @@
 
 **Source basis:** Martha Alderson's Universal Story model, Plot Planner, energetic markers, Character Emotional Development Profile and Scene Tracker (*The Plot Whisperer*; *Blockbuster Plots Pure & Simple*). Everything is restated as operating rules for short-form and serial video ads.
 
+**Protagonist wording:** Alderson writes the protagonist as "she". This file uses "they" so generated scripts don't default to one gender. Each concept decides its casting from the audience research.
+
 **Three non-negotiables (if you only read this):**
 1. **Plot is what events *do to the protagonist*.** Plot is not a list of events. Every beat must change the customer-protagonist's situation or emotion.
 2. **Tension lives "above the line".** A beat holds attention when the power sits with the problem (the antagonist). It loses attention when the protagonist is comfortable, explaining, or in control. Keep the power with the problem until the turn.
@@ -33,7 +35,7 @@ In long form, the Beginning takes about 25% of scenes or pages, the Middle about
 - **Middle (Resistance & Struggle):** a new, unfamiliar "exotic world" where the old rules stop working. Antagonists attack from every side. Flaws are exposed. Emotions darken. Energy builds to the crisis.
 - **End (Transformation & Return):** three parts: the **buildup** to the climax, the **climax**, and a **short resolution**.
 
-**Ad compression rule:** viewers will not sit through a 25% comfort zone. Collapse the Beginning into the hook. **Open at the end of the beginning**: the moment the protagonist's old world stops working. In ads the Beginning shrinks to about 10–15% of runtime. The Middle stays the largest block (about 40–50%), and the End (turn + climax + resolution + CTA) takes about 30–40%. Section 3 gives exact maps.
+**Ad compression rule:** viewers will not sit through a 25% comfort zone. Collapse the Beginning into the hook. **Open at the end of the beginning**: the moment the protagonist's old world stops working. In ads the Beginning (hook plus any grounding) shrinks to about 13–23% of runtime, depending on length: about 13% at 15s, 23% at 30s and 17% at 60–90s. Unaware audiences get the longest beginning (see 5.2). The Middle stays the largest block (about 40–50%), and the End (turn + climax + resolution + CTA) takes about 30–40%. Section 3 gives exact maps, and they are the single source of timings for this whole knowledge base.
 
 ### 1.3 The Plot Planner line (above vs. below)
 Alderson draws a single line that climbs steadily, peaks at about 3/4 (the crisis), dips briefly, rises to an even higher peak (the climax), then drops off short (the resolution). Every scene is placed relative to that line.
@@ -54,7 +56,7 @@ Alderson draws a single line that climbs steadily, peaks at about 3/4 (the crisi
 **Ad translation:** tag every beat of a script `▲` (above) or `▼` (below). Rules:
 - At least 75% of runtime is ▲.
 - Never place two ▼ beats back to back.
-- A ▼ beat lasts at most about 2s in ads of 60s or less, except the single post-crisis "breath" (see 1.4).
+- A ▼ beat lasts at most about 2s in ads of 60s or less. The two exceptions are the single post-crisis "breath" (see 1.4) and the closing resolution + CTA (see 4.9).
 - Product feature explanation is ▼ by nature. It survives only when it is framed as the answer to an open, ▲ question.
 
 ### 1.4 The four energetic markers (plus the resolution)
@@ -65,14 +67,16 @@ These are the four moments where the energy surges and turns the story. Identify
 | 1 | **End of the Beginning / Point of No Return** | ~25% | Something makes the old world contract and no longer fit. The protagonist crosses a threshold into the unknown with a revised, higher-stakes goal. There is no turning back. | Separation, dread, excitement |
 | 2 | **Halfway Point / Recommitment** | ~50% | Having learned the new world's rules, the protagonist stops being ambivalent and *fully commits*. Usually things are about to get worse, not better. This marker warns the audience that a crisis is coming. | Resolve, false confidence |
 | 3 | **Crisis** | ~75% | The highest energy so far and the protagonist's lowest point. All power transfers to the antagonist ("the antagonist's climax"). The old self or old belief "dies". The way back and the way forward are both destroyed, so the only option is to change. It is a breakdown that carries the potential for a breakthrough. | Despair, shock, the dark night |
-| 4 | **Climax** | ~90–95% | The highest drama of the whole story. The protagonist meets the greatest antagonist and prevails *by acting in a way she could not have acted at the start*, using a rediscovered or new skill, awareness or resource. The dramatic question is answered and the theme becomes clear. | Triumph, relief, pride, catharsis |
+| 4 | **Climax** | ~90–95% | The highest drama of the whole story. The protagonist meets the greatest antagonist and prevails *by acting in a way they could not have acted at the start*, using a rediscovered or new skill, awareness or resource. The dramatic question is answered and the theme becomes clear. | Triumph, relief, pride, catharsis |
 | — | **Resolution** | last ~5% | Show the new normal briefly. Energy drops immediately after the climax because the story question is answered. Leaving one minor thread open keeps viewers engaged. | Calm, belonging, a forward look |
 
 **Thresholds** sit between phases. They are anticipatory gaps where something has happened and something else is about to. Anticipation often generates more emotion than the event itself. Thresholds are guarded by "guardians": outer obstacles, or inner forces such as fear, a sense of lack, blame, victim thinking, guilt, or old hurts. The protagonist must drop the old attitude to pass.
 
-**After the crisis:** the energy dips briefly. The protagonist reflects, connects cause and effect ("it was my choices, not just bad luck"), gathers what she needs, and crosses the final threshold. This is also the right place to reveal the withheld backstory, the "why it kept happening".
+**After the crisis:** the energy dips briefly. The protagonist reflects, connects cause and effect ("it was my choices, not just bad luck"), gathers what they need, and crosses the final threshold. This is also the right place to reveal the withheld backstory, the "why it kept happening".
 
 **Short-story exception:** a short piece can carry a single wave in which the crisis *is* the climax. Use this shape for 6–15s ads.
+
+**Crisis placement in ads:** about 55–75% of runtime for 30s and longer. A 15s ad is a single wave, and its fused peak sits at about 40–60%.
 
 **Three-part emotion around every marker:** (1) preparation and anticipation, (2) the marker event, (3) the reaction and its aftermath. Put the visible emotional reaction *just before* and *just after* each marker, not only during it.
 
@@ -80,10 +84,10 @@ These are the four moments where the energy surges and turns the story. Identify
 - **Goal + obstacle + stakes = drama.** A goal alone is not dramatic. It becomes dramatic when something blocks it *and* the protagonist stands to lose something significant.
 - **Every scene is more intense than the last.** Escalate through bigger obstacles, higher costs, less time, more witnesses, or a threat to something the protagonist loves.
 - **Four ways to raise conflict from the character's psychology:**
-  1. Threaten what she loves.
-  2. Put her in the middle of what she hates and show how she tries to avoid, change or escape it.
-  3. Put her center stage beside her greatest fear.
-  4. Show her sabotaging her own dream through choices driven by her flaw.
+  1. Threaten what they love.
+  2. Put them in the middle of what they hate and show how they try to avoid, change or escape it.
+  3. Put them center stage beside their greatest fear.
+  4. Show them sabotaging their own dream through choices driven by their flaw.
 - **Never repeat, deepen.** When an antagonist or problem reappears, the encounter must be more complex or more costly than before. Repetition with no escalation reads as flat.
 - **Power seesaw.** In the middle, power swings back and forth and then slams fully to the antagonist and stays there until the crisis. Any small win in the middle should prove premature.
 - **Tension comes from setbacks, not good news.** End beats worse off than they began.
@@ -91,7 +95,7 @@ These are the four moments where the energy surges and turns the story. Identify
 - **Unique world detail.** Middles stay interesting when they show an unfamiliar task, job or setting in specific detail. In ads, this is the "insider" look at the niche, which makes the viewer feel they are learning something.
 
 ### 1.6 Antagonists
-An antagonist is anything that prevents or delays the protagonist from reaching the goal. A villain is a conscious antagonist who wants the goal for himself. Every villain is an antagonist; most antagonists are not villains.
+An antagonist is anything that prevents or delays the protagonist from reaching the goal. A villain is a conscious antagonist who wants the goal for themselves. Every villain is an antagonist; most antagonists are not villains.
 
 **Six standard antagonists, with ad equivalents:**
 
@@ -104,9 +108,9 @@ An antagonist is anything that prevents or delays the protagonist from reaching 
 | Person vs. belief / god | Dogma, the "rule" everyone follows, fate thinking ("it's genetic") |
 | Person vs. self | Flaw, fear, procrastination, shame, pride, perfectionism |
 
-- **Internal antagonists are the richest.** These are the flaw, the fear and the hate. A protagonist who is her own obstacle connects strongly because viewers recognize themselves.
-- **Antagonists mirror the protagonist.** Each one exposes a part of her that needs to heal.
-- **The protagonist is only as strong as her antagonists.** A weak problem makes a weak story and a weak product payoff.
+- **Internal antagonists are the richest.** These are the flaw, the fear and the hate. A protagonist who is their own obstacle connects strongly because viewers recognize themselves.
+- **Antagonists mirror the protagonist.** Each one exposes a part of them that needs to heal.
+- **The protagonist is only as strong as their antagonists.** A weak problem makes a weak story and a weak product payoff.
 - **Pair internal and external antagonists.** The external problem (the stain, the bill, the rejection) is visible. The internal problem (the belief "I'm just bad at this") is what the transformation fixes.
 - **Competitor solutions are antagonists.** Failed fixes belong in the middle as "false allies" that betray the protagonist.
 
@@ -115,28 +119,28 @@ An antagonist is anything that prevents or delays the protagonist from reaching 
 
 ```
 DRAMATIC ACTION
-  Goal (concrete, visible, within her power):
+  Goal (concrete, visible, within their power):
   What stands in the way (external + internal):
-  What she stands to lose if she fails:
+  What they stand to lose if they fail:
 CHARACTER EMOTIONAL DEVELOPMENT
   Flaw (coping habit / false belief):
-  Strength (why she keeps getting up):
-  Love (what makes her sympathetic; threaten it):
-  Hate (what drives her; force her into it):
-  Fear (what she must face to change):
+  Strength (why they keep getting up):
+  Love (what makes them sympathetic; threaten it):
+  Hate (what drives them; force them into it):
+  Fear (what they must face to change):
   Dream (needs help or "magic"; often what the product unlocks):
   Secret (a twist or confession source):
 ```
 
-- **Goals versus dreams.** A goal is concrete, measurable and within the protagonist's power. A dream depends on luck, magic or other people. The dramatic question is "Will she or won't she reach the goal?" In ads, the product converts a dream into an actionable goal. The customer still has to act.
-- **The goal shifts at each marker.** It starts as a short-term goal, is revised at the point of no return, recommitted at the midpoint, and changed again after the crisis to reflect who she is becoming.
-- **The flaw** is a coping mechanism born from a past loss or wound. It blocks the goal and points to what she must change. It appears lightly in the beginning, grows in the middle until she can no longer deny it, and is ripped away at the crisis.
-- **Backstory rule:** reveal only what the current beat needs. Hold the full "why" until the threshold after the crisis, because curiosity pulls viewers forward. Show what she *can't do now* because of the old wound instead of telling the wound.
-- **Introduce on best behavior.** Show strengths first and hint at flaws, so the audience likes her before they see her at her worst. Lead with sympathy, not self-pity.
-- **The protagonist is never passive.** She initiates the final action, even if help comes from others.
-- **Work backward from the climax.** The skill she needs at the climax tells you what she lacks at the start. The opening should show her doing the opposite of what she does at the end. Opening and closing images should mirror each other.
-- **Transformation is proven by changed behavior,** not by testimony. After the crisis she may be inconsistent and slip back once; full mastery shows only at the climax.
-- **Objects externalize the inner life.** Her home, car, clothes, medicine cabinet, fridge and screen show who she is at the start. At the end, different objects and details show who she has become. This gives before/after a meaning beyond the product shot.
+- **Goals versus dreams.** A goal is concrete, measurable and within the protagonist's power. A dream depends on luck, magic or other people. The dramatic question is "Will they or won't they reach the goal?" In ads, the product converts a dream into an actionable goal. The customer still has to act.
+- **The goal shifts at each marker.** It starts as a short-term goal, is revised at the point of no return, recommitted at the midpoint, and changed again after the crisis to reflect who they are becoming.
+- **The flaw** is a coping mechanism born from a past loss or wound. It blocks the goal and points to what they must change. It appears lightly in the beginning, grows in the middle until they can no longer deny it, and is ripped away at the crisis.
+- **Backstory rule:** reveal only what the current beat needs. Hold the full "why" until the threshold after the crisis, because curiosity pulls viewers forward. Show what they *can't do now* because of the old wound instead of telling the wound.
+- **Introduce on best behavior.** Show strengths first and hint at flaws, so the audience likes them before seeing them at their worst. Lead with sympathy, not self-pity.
+- **The protagonist is never passive.** They initiate the final action, even if help comes from others.
+- **Work backward from the climax.** The skill they need at the climax tells you what they lack at the start. The opening should show them doing the opposite of what they do at the end. Opening and closing images should mirror each other.
+- **Transformation is proven by changed behavior,** not by testimony. After the crisis they may be inconsistent and slip back once; full mastery shows only at the climax.
+- **Objects externalize the inner life.** Their home, car, clothes, medicine cabinet, fridge and screen show who they are at the start. At the end, different objects and details show who they have become. This gives before/after a meaning beyond the product shot.
 
 ### 1.8 Theme: the Thematic Significance Statement
 - Theme is the sentence the story *proves*. It is what viewers remember after they have forgotten the plot.
@@ -152,8 +156,8 @@ CHARACTER EMOTIONAL DEVELOPMENT
 ### 2.1 The seven essential scene elements (Scene Tracker)
 Every scene (in ads, every beat or shot cluster) should carry as many of these as possible:
 1. **Where and when.** Ground the viewer instantly in place, time of day and season.
-2. **Character emotional development.** What the beat reveals about who she is.
-3. **Short-term goal.** What she is trying to do *right now*.
+2. **Character emotional development.** What the beat reveals about who they are.
+3. **Short-term goal.** What they are trying to do *right now*.
 4. **Action toward that goal.** Visible, physical, moment-to-moment.
 5. **Conflict, tension, suspense or curiosity.** Something pushes back or remains unknown.
 6. **Emotional change within the scene.** Track it as + or −. A scene with no change is dead.
@@ -162,14 +166,14 @@ Every scene (in ads, every beat or shot cluster) should carry as many of these a
 Weak scenes get merged or cut. Two weak beats usually combine into one strong one.
 
 ### 2.2 Scene shape (a mini-plot)
-Every scene runs: **goal → obstacle/conflict → outcome that is a setback, an unanswered question or a cliffhanger.** A scene where she simply succeeds and nothing pulls forward is like a missing stair: the viewer feels the drop and leaves. If a scene ends in success, the success must reveal a new problem.
+Every scene runs: **goal → obstacle/conflict → outcome that is a setback, an unanswered question or a cliffhanger.** A scene where they simply succeed and nothing pulls forward is like a missing stair: the viewer feels the drop and leaves. If a scene ends in success, the success must reveal a new problem.
 
-- **End worse.** Ideally she leaves each beat in worse shape than she entered it, until the turn.
+- **End worse.** Ideally they leave each beat in worse shape than they entered it, until the turn.
 
 ### 2.3 Cause and effect (the "because" test)
 - Without cause and effect there is no plot, only episodes.
-- Read the beats aloud as: "**Because** X happens, she does Y; **because of** Y, Z goes wrong…" If a link reads "and then", the beat is episodic. Fix it or cut it.
-- Conflict is the cause. Her emotional reaction is the effect. Her response becomes the next cause.
+- Read the beats aloud as: "**Because** X happens, they do Y; **because of** Y, Z goes wrong…" If a link reads "and then", the beat is episodic. Fix it or cut it.
+- Conflict is the cause. Their emotional reaction is the effect. Their response becomes the next cause.
 - In ads, a causal chain is persuasive in itself: each step feels inevitable, so the product's arrival feels earned rather than inserted.
 
 ### 2.4 Showing vs. telling; conveying emotion
@@ -177,7 +181,7 @@ Every scene runs: **goal → obstacle/conflict → outcome that is a setback, an
 - Thinking is cerebral and usually lands as summary. Feeling is visceral and needs a scene. Prefer feeling.
 - **Express emotion through the body and voice:** breath, posture, hands, feet, eyes, a tight jaw, sweat, a silence, the distance between people, tone and volume, a small telling action (Alderson's example is a man reduced to eating popcorn for breakfast).
 - Avoid emotional clichés such as slamming doors or jumping for joy. Look for subtler, truer tells.
-- **Emotional arc across the piece:** at the start, reactions introduce who she is. In the middle, her defenses crack and emotions turn darker. At the end, a *different* reaction to the same kind of trigger proves the transformation.
+- **Emotional arc across the piece:** at the start, reactions introduce who they are. In the middle, their defenses crack and emotions turn darker. At the end, a *different* reaction to the same kind of trigger proves the transformation.
 - Emotion is the most direct route to identification. Without it, characters are cardboard figures moving the plot along.
 
 ### 2.5 Sensory and thematic detail
@@ -206,20 +210,20 @@ Before keeping any beat, ask: *What is different at the end of this beat?* Somet
 | Long-term goal / dream | The mass desire (Schwartz) |
 | Antagonists | The problem, its consequences, failed fixes, judgmental others, the inner false belief |
 | Middle escalation | Agitation: failed attempts, rising cost, a widening circle of consequences |
-| Recommitment | "I'm done accepting this": she commits to solving it, often the search begins |
+| Recommitment | "I'm done accepting this": they commit to solving it, often the search begins |
 | Crisis | **The problem at its worst** and the death of the old belief or old solution |
 | Post-crisis dip / backstory reveal | Realization or mechanism reveal: *why* nothing worked |
 | Final threshold + guardians | Entry of the product + the objection the viewer is thinking (price, skepticism, effort) |
-| Climax | The customer, *using* the product, does what she could not do before; visible proof |
+| Climax | The customer, *using* the product, does what they could not do before; visible proof |
 | Resolution | New-normal image mirroring the opening, then the CTA |
 | Theme | The single belief the ad installs |
 
 ### 3.2 Product placement rules
-- **The product is the catalyst, mentor's gift or key, not the protagonist.** Helpers may stand beside the hero at the climax, but the spotlight stays on the hero. Show the product *in her hands, in use*, with the result showing on *her*.
+- **The product is the catalyst, mentor's gift or key, not the protagonist.** Helpers may stand beside the hero at the climax, but the spotlight stays on the hero. Show the product *in their hands, in use*, with the result showing on *them*.
 - **Default entry:** right after the crisis, at about 60–75% of runtime. Entering earlier deflates tension because the story question closes too soon. Entering later leaves no room for the climax and proof.
 - **Seed it early:** plant the product, the brand color or the mechanism as an unremarked background detail or a dismissed suggestion in the first third. Its later arrival then feels inevitable rather than convenient. This is foreshadowing.
 - **Exceptions driven by awareness level (see 5.2):** for most-aware or product-aware audiences, the product may appear in the hook. The story then becomes *proof* (crisis = a demanding real-world test, climax = the product passing it).
-- **Never let the product solve things passively** ("then I found X and everything was fine"). The climax is an *action she takes*.
+- **Never let the product solve things passively** ("then I found X and everything was fine"). The climax is an *action they take*.
 
 ### 3.3 Beat map: 15 seconds (single wave; crisis fused with climax)
 | Time | % | Beat | Content | ▲/▼ |
@@ -227,7 +231,7 @@ Before keeping any beat, ask: *What is different at the end of this beat?* Somet
 | 0–2s | 13% | Hook = disturbance | Open mid-problem, at the moment it breaks; one clear visual question | ▲ |
 | 2–6s | 27% | Struggle | 1–2 quick escalations or one failed fix; flaw or false belief visible; stakes implied | ▲ |
 | 6–8s | 13% | Peak | Problem at its worst: reaction close-up, the "that's it" moment | ▲ |
-| 8–12s | 27% | Turn + climax | Product in her hands → she acts differently → visible result | ▲→ |
+| 8–12s | 27% | Turn + climax | Product in their hands → they act differently → visible result | ▲→ |
 | 12–15s | 20% | Resolution + CTA | Mirror image of the opening, now resolved; CTA rides the emotional high | ▼ |
 
 Fifteen seconds has room for one antagonist, one failed attempt, one turn and no subplots.
@@ -236,11 +240,11 @@ Fifteen seconds has room for one antagonist, one failed attempt, one turn and no
 | Time | % | Beat |
 |---|---|---|
 | 0–3s | 10% | **Hook / point of no return:** the old way breaks, open loop set |
-| 3–7s | 13% | **Grounding:** who she is (one identification detail), what she wants, what she'll lose |
-| 7–15s | 27% | **Rising middle:** two escalating obstacles or failed fixes; power with the problem; optional micro-recommitment at ~12s ("One more try.") |
-| 15–19s | 13% | **Crisis:** worst moment, public failure, the old belief dies |
-| 19–21s | 7% | **Breath + realization:** the "why" or mechanism (the only allowed ▼) |
-| 21–27s | 20% | **Product as means → climax:** she acts with the new capability; proof on screen |
+| 3–7s | 13% | **Grounding:** who they are (one identification detail), what they want, what they'll lose |
+| 7–16s | 30% | **Rising middle:** two escalating obstacles or failed fixes; power with the problem; optional micro-recommitment at ~12s ("One more try.") |
+| 16–19s | 10% | **Crisis:** worst moment, public failure, the old belief dies (53–63% of runtime) |
+| 19–21s | 7% | **Breath + realization:** the "why" or mechanism (the only ▼ before the resolution) |
+| 21–27s | 20% | **Product as means → climax:** they act with the new capability; proof on screen |
 | 27–30s | 10% | **Resolution + CTA** |
 
 ### 3.5 Beat map: 60 seconds
@@ -248,11 +252,11 @@ Fifteen seconds has room for one antagonist, one failed attempt, one turn and no
 |---|---|---|
 | 0–3s | 5% | Hook: disturbance in progress |
 | 3–10s | 12% | Compressed beginning: ordinary world under strain, goal, flaw (on best behavior), stakes |
-| ~10s | — | **End of beginning:** a trigger event or decision she can't undo |
+| ~10s | — | **End of beginning:** a trigger event or decision they can't undo |
 | 10–28s | 30% | Middle part 1: 2–3 escalating encounters, each deeper rather than repeated; failed fixes as false allies |
-| ~25–30s | — | **Recommitment:** she commits for real; seed the product here if not already seeded |
-| 30–40s | 17% | Middle part 2: things get worse *because* she committed; power slams to the antagonist |
-| ~40s (≈67%) | — | **Crisis:** problem at its worst; something she loves is threatened |
+| ~25–30s | — | **Recommitment:** they commit for real; seed the product here if not already seeded |
+| 30–40s | 17% | Middle part 2: things get worse *because* they committed; power slams to the antagonist |
+| ~40s (≈67%) | — | **Crisis:** problem at its worst; something they love is threatened |
 | 40–44s | 7% | Dip: realization + backstory or mechanism reveal ("it was never my fault, it was ___") |
 | 44–54s | 17% | Threshold (objection named and crossed) → product as means → **climax** at ~52s |
 | 54–60s | 10% | Resolution mirror + CTA (+ one open thread if retargeting or a series) |
@@ -269,7 +273,7 @@ Fifteen seconds has room for one antagonist, one failed attempt, one turn and no
 | ~62–65s (≈70%) | **Crisis** |
 | 65–70s | Dip: reflection, cause-and-effect realization, withheld backstory revealed |
 | 70–74s | Final threshold: the guardian (an objection) confronted; product chosen |
-| 74–82s | Buildup + **climax:** she is tested again by the same antagonist and responds in a new way |
+| 74–82s | Buildup + **climax:** they are tested again by the same antagonist and respond in a new way |
 | 82–90s | Resolution (mirror image, community or loved one benefits) + CTA |
 
 ### 3.7 AI drama / serial micro-drama (2–3 min single piece, or 3–5 episodes)
@@ -286,14 +290,17 @@ Serial ads borrow the conventions of soap operas and short-drama apps: a named p
 | 75–105s | Middle 2: the plan backfires; the secret is exposed; power goes fully to the antagonist |
 | ~105s | **Crisis:** all is lost in public |
 | 105–115s | Dip: a private beat; the truth about the wound or mechanism; the product is remembered or offered by an ally |
-| 115–140s | Buildup + **climax:** a rematch with the antagonist; she wins *through her changed self, equipped by the product* |
+| 115–140s | Buildup + **climax:** a rematch with the antagonist; they win *through their changed self, equipped by the product* |
 | 140–150s | Resolution: reversed status, the antagonist's reaction shot, CTA, one thread left open |
 
-**Episodic serial (each episode 30–75s):**
-- **Episode 1** = Beginning → ends exactly on the **point of no return** (cliffhanger). Product seeded at most.
-- **Episode 2** = Middle 1 → ends on the **recommitment** turned to reversal ("and that's when I found out…").
-- **Episode 3** = Middle 2 → ends on the **crisis** (darkest cliffhanger).
-- **Episode 4** = dip + product as means + climax + resolution + CTA. A fifth episode can add an epilogue or a new antagonist to start a second arc.
+**Episodic serial (3–5 episodes, each 30–75s):** the concept chooses the count, based on how many reversals its middle can carry and on the production budget.
+- **4 episodes (reference split):**
+  - **Episode 1** = Beginning → ends exactly on the **point of no return** (cliffhanger). Product seeded at most.
+  - **Episode 2** = Middle 1 → ends on the **recommitment** turned to reversal ("and that's when I found out…").
+  - **Episode 3** = Middle 2 → ends on the **crisis** (darkest cliffhanger).
+  - **Episode 4** = dip + product as means + climax + resolution + CTA.
+- **3 episodes** (a lean middle or a smaller budget): Episode 1 = Beginning → point of no return. Episode 2 = the whole middle, with the recommitment as its midpoint reversal, ending on the **crisis**. Episode 3 = dip + product as means + climax + resolution + CTA.
+- **5 episodes:** either split the middle three ways (ending on a first reversal, the recommitment and the crisis), or run the 4-episode split plus an epilogue that brings in a new antagonist to start a second arc.
 - **Every episode is its own small wave** (Alderson notes that middle subplots carry their own four markers): a hook in the first 2s, at most 3s of recap, at least one escalation, and an ending on an ▲ unanswered question. Never end an episode ▼.
 - Each episode must stand alone: one line of context, the protagonist's goal restated, and stakes visible.
 - The product appears in every episode (in the background, mentioned, rejected, then used), but the transformation pays off only in the final one. A soft CTA can close each episode; the hard CTA comes at the climax episode.
@@ -302,16 +309,16 @@ Serial ads borrow the conventions of soap operas and short-drama apps: a named p
 ### 3.8 Other formats
 - **Skit / comedy:** the same wave, with antagonists played for laughs. Escalate absurdity on every beat (rule of three: normal → worse → absurd). The crisis is the most absurd failure. The climax is the deadpan product-enabled fix. A tag joke serves as the resolution.
 - **Music ad:** Verse 1 = ordinary world + disturbance. Verse 2 = escalation. Pre-chorus = rising tension. **Chorus = theme line**, repeated as the pattern-building detail. Bridge = crisis (strip the instrumentation, slow down). Final chorus = climax with the product in use and a lift (key change, full band). Outro = resolution + CTA. The lyrics must still pass the "because" test.
-- **UGC talking head:** the creator narrates her own Universal Story in the past tense, but the markers must be *shown* in inserts (B-roll of the worst moment, the use moment, the result). A talking head alone is ▼; inserts carry the ▲.
+- **UGC talking head:** the creator narrates their own Universal Story in the past tense, but the markers must be *shown* in inserts (B-roll of the worst moment, the use moment, the result). A talking head alone is ▼; inserts carry the ▲.
 
 ---
 
 ## 4. Retention Mechanics Derived from Plot
 
-1. **Pose the dramatic question by 3s.** "Will she…?" or "What is…?" A clear, specific goal under visible threat gives the viewer a reason to stay.
+1. **Pose the dramatic question by 3s.** "Will they…?" or "What is…?" A clear, specific goal under visible threat gives the viewer a reason to stay.
 2. **Micro-tension every 2–5s.** Each beat must do at least one of: open a question, worsen the situation, shift power, raise stakes, or answer one question while opening a bigger one. Audit the script in 3-second windows; any window that does none of these is a drop-off point.
-3. **Open loops through withheld backstory.** Show the effect ("she hides her hands in every photo") and hold back the cause until the post-crisis dip. Curiosity is the engine. Never dump the explanation up front.
-4. **Escalating stakes ladder.** Inconvenience → embarrassment → money/time lost → a relationship or identity threatened. Each rung must cost more than the last. Threaten what she loves.
+3. **Open loops through withheld backstory.** Show the effect ("they hide their hands in every photo") and hold back the cause until the post-crisis dip. Curiosity is the engine. Never dump the explanation up front.
+4. **Escalating stakes ladder.** Inconvenience → embarrassment → money/time lost → a relationship or identity threatened. Each rung must cost more than the last. Threaten what they love.
 5. **Reversals.** Expected outcome A, delivered B. Power swings: a small win in the middle that turns into a bigger loss. A false summit: the crisis looks like the end, then the real climb appears.
 6. **Anticipation over event.** Thresholds hold tension. Show the approach (a clock, a door, a phone buzzing with a name on it, the bathroom scale) a beat before the event. The feared moment is often stronger than the moment itself.
 7. **Crisis before climax.** The relief of the climax is only as big as the despair of the crisis. Never skip the crisis to get to the product sooner.
@@ -328,12 +335,12 @@ Serial ads borrow the conventions of soap operas and short-drama apps: a named p
 ### 5.1 Concept mapping
 | Schwartz | Story-layer equivalent | Script instruction |
 |---|---|---|
-| **Mass desire** | Protagonist's long-term goal/dream + what she stands to lose | The goal shown at the start *is* the desire; the climax fulfils it visibly |
+| **Mass desire** | Protagonist's long-term goal/dream + what they stand to lose | The goal shown at the start *is* the desire; the climax fulfils it visibly |
 | **Identification** | Character emotional development + ordinary-world details | Give the protagonist the target viewer's exact objects, phrases, routines, and the flaw they would admit to |
 | **Intensification** | Rising action above the line; stakes ladder | Each beat makes the desire more vivid *or* the problem more costly; never flat |
 | **Gradualization** | Cause-and-effect chain; recommitment | Each belief step is caused by the previous beat; the viewer accepts step N because they saw step N−1 |
 | **Redefinition / Mechanism** | Post-crisis realization + backstory reveal | The "why" behind the failure, revealed in the dip, which leads to the new mechanism |
-| **Mechanization** | The rediscovered skill/tool used at the climax | Show *how* it works through what she does, not a lecture |
+| **Mechanization** | The rediscovered skill/tool used at the climax | Show *how* it works through what they do, not a lecture |
 | **Concentration** (attack on alternatives) | Failed fixes as antagonists/false allies in the middle | Competitor categories fail on screen, which raises stakes and sets up the mechanism |
 | **Camouflage** (editorial or entertainment format) | The story format itself (drama, skit, music) | Lead with story for unaware and sophisticated markets |
 | **Problem at its worst** | **Crisis** | Peak pain, public consequence, the old belief dies |
@@ -345,8 +352,8 @@ Serial ads borrow the conventions of soap operas and short-drama apps: a named p
 |---|---|---|---|
 | **Unaware** | Ordinary world + identity/theme; the problem is revealed gradually (the longest beginning) | Late (≥70%) | Camouflaged story; character and curiosity lead |
 | **Problem-aware** | At the disturbance (the problem breaking) | After the crisis (60–70%) | Intensify the problem; reveal the mechanism in the dip |
-| **Solution-aware** | Mid-middle: she is already trying fixes | After the failed-fix crisis (~55–65%) | Concentration: alternatives fail; the mechanism differentiates |
-| **Product-aware** | At the final threshold: she knows the product but the guardian (an objection) stops her | Early (by 20–30%), *rejected* or doubted | The antagonist is the objection; the climax is the doubt disproved |
+| **Solution-aware** | Mid-middle: they are already trying fixes | After the failed-fix crisis (~55–65%) | Concentration: alternatives fail; the mechanism differentiates |
+| **Product-aware** | At the final threshold: they know the product but the guardian (an objection) stops them | Early (by 20–30%), *rejected* or doubted | The antagonist is the objection; the climax is the doubt disproved |
 | **Most aware** | At the climax/resolution: the offer | In the hook | A compressed proof story; the crisis is a tough real-world test the product passes |
 
 ### 5.3 Market sophistication shifts the crisis
@@ -361,20 +368,20 @@ BRIEF
   Schwartz: desire = ___ | awareness = ___ | sophistication = ___ | mechanism = ___
   Theme (1 sentence the climax proves): ___
   Protagonist (customer stand-in): name/age/role ___ | identification details (2-3 objects/phrases) ___
-  Goal ___ | Stakes (what she loses) ___ | Flaw/false belief ___ | Strength ___ | Loves ___ | Fears ___
+  Goal ___ | Stakes (what they lose) ___ | Flaw/false belief ___ | Strength ___ | Loves ___ | Fears ___
   Antagonists: external ___ | internal ___ | failed fixes ___
-  Climax skill (what she can do at the end that she couldn't at start) ___ → opening shows the opposite
+  Climax skill (what they can do at the end that they couldn't at the start) ___ → opening shows the opposite
   Product role: catalyst/tool/key = ___ | seed detail planted at ___s
 
 BEATS  (time | marker | ▲/▼ | ACTION | EMOTION (+/−) | SCHWARTZ FUNCTION | line/visual)
   B1 Hook / point of no return       ▲  disturbance           −   identification + desire threatened
   B2 Grounding (compressed)          ▲  goal + stakes          −   identification
   B3..Bn Rising middle               ▲  obstacles / failed fixes −− intensification / concentration
-  Bm Recommitment (60s+)             ▲  she commits            +   gradualization
+  Bm Recommitment (60s+)             ▲  they commit           +   gradualization
   Bc Crisis                          ▲  problem at its worst   −−− intensification peak
   Bd Dip / realization               ▼  the "why" revealed     ~   redefinition / mechanism
   Bt Threshold + guardian            ▲  objection faced        ~   objection handling
-  Bx Climax (product-enabled)        ▲  she acts differently   +++ mechanization + proof
+  Bx Climax (product-enabled)        ▲  they act differently   +++ mechanization + proof
   Br Resolution + CTA                ▼  mirror image + offer   +   desire fulfilled + action
 ```
 
@@ -393,9 +400,9 @@ Each archetype is a variant of the same wave. The differences are what fills the
 | **Confession** | "I need to admit something" → the secret flaw shown → what it cost (crisis) → what changed → invitation | Self | The thing that finally made honesty possible | Stage 5, high-shame categories |
 | **Mistaken Belief Reversal** | Confident in belief X → acts on X → X causes escalating failures → crisis exposes X as false → new belief + product → payoff | Belief | Embodiment of the new belief | Redefinition plays, stage 3 |
 | **Day-in-the-Life** | Routine with a hidden thorn → thorn grows across the day → evening crisis → next day replayed with the product → same moments, new outcomes | Nature/machine | The invisible helper in each moment | Unaware/problem-aware, habit products |
-| **Mentor** | Struggling hero → mentor appears (often a skeptic) → refused advice → crisis proves the mentor right → hero uses the gift *herself* at the climax | Self | The mentor's gift (the hero still acts) | Expertise/authority brands |
+| **Mentor** | Struggling hero → mentor appears (often a skeptic) → refused advice → crisis proves the mentor right → hero uses the gift *themselves* at the climax | Self | The mentor's gift (the hero still acts) | Expertise/authority brands |
 | **Race Against the Clock** | Deadline set at the hook → obstacles eat time → crisis (it's too late?) → product compresses time → just in time | Time/machine | The speed or shortcut | Convenience, delivery, software |
-| **Rescue / Protect** | Something she loves is threatened → attempts fail → crisis (the loved one hurt or let down) → product used to protect → bond restored | Nature/person | Shield | Family, pet, safety, health |
+| **Rescue / Protect** | Something they love is threatened → attempts fail → crisis (the loved one hurt or let down) → product used to protect → bond restored | Nature/person | Shield | Family, pet, safety, health |
 | **Skeptic Converted** | Mocks the product → is forced to try it (point of no return) → expects failure → the doubt peaks at a test → the product passes → grudging conversion | Self/belief (objection) | The test subject | Product-aware, objection-heavy offers |
 | **Replay / Groundhog** | The same disaster plays → it replays with escalation → crisis loop → one variable changed (the product) → the replay goes right | Situation | The changed variable | Comparison demos, skits |
 
@@ -403,18 +410,18 @@ Each archetype is a variant of the same wave. The differences are what fills the
 
 ## 7. Story QA Checklist
 
-Score 1 point per **yes**. Ship at 21+/25 for 30s or longer (24+/26 for serials, which add item 26) and 17+/20 (items 1–20) for 15s. Any **no** on items marked ★ blocks shipping.
+Score 1 point per **yes**. Ship at 21+/25 for 30s or longer (24+/26 for serials, which add item 26) and 17+/20 (items 1–20) for 15s. Any **no** on items marked ★ blocks shipping. Items that don't apply to a script count as **yes**: item 9 for 15s single-wave ads, item 23 below 60s, and item 26 for anything that isn't a serial.
 
 **Structure**
 1. ★ Is the protagonist the customer (or the viewer's stand-in), not the product or the brand?
 2. ★ Is there a clear, concrete goal and a dramatic question visible by 3s?
 3. ★ Does the hook open at a disturbance (the old way breaking), not at comfort or a logo?
-4. Are stakes explicit (what she loses if she fails)?
+4. Are stakes explicit (what they lose if they fail)?
 5. Is there an internal antagonist (flaw or false belief) as well as an external one?
 6. ★ Does tension escalate beat to beat (each obstacle costs more than the last)?
 7. Does the antagonist's reappearance deepen rather than repeat?
 8. ★ Is there a crisis (the problem at its worst, old belief or solution dead) *before* the product solves anything?
-9. Is the crisis placed at about 55–75% of runtime?
+9. Is the crisis placed at about 55–75% of runtime (30s and longer)?
 10. ★ Does the product enter as catalyst/means at the right point for the awareness level?
 11. ★ At the climax, does the *customer* act differently than at the start, with the result visible?
 12. Do the opening and closing images mirror each other?
@@ -442,11 +449,11 @@ Score 1 point per **yes**. Ship at 21+/25 for 30s or longer (24+/26 for serials,
 |---|---|---|
 | **All setup, no tension** | 5–10s of "meet Sarah, she loves yoga" | Cut to the disturbance; fold identification into the conflict beat |
 | **No turning point** | The problem is described, then the product, then the result; nothing *turns* | Add a crisis: the old solution fails publicly and the old belief dies |
-| **Flat stakes** | Every beat is the same level of inconvenience | Build a stakes ladder; threaten what she loves; widen the consequences to others |
+| **Flat stakes** | Every beat is the same level of inconvenience | Build a stakes ladder; threaten what they love; widen the consequences to others |
 | **Product too early** | Product visible or named in the first third (non-aware audiences) | Seed it only as an unremarked detail; move the reveal after the crisis |
 | **Product too late** | Product appears at 90%+ with no time to use it | Shorten the middle; the climax needs ≥20% of runtime |
-| **Product as hero** | The product "fixes everything" while the customer watches | Rewrite the climax as an action *she* takes; the product is in her hands |
-| **Passive protagonist** | Things happen *to* her; she never chooses | Give her a goal per beat and a choice at each marker |
+| **Product as hero** | The product "fixes everything" while the customer watches | Rewrite the climax as an action *they* take; the product is in their hands |
+| **Passive protagonist** | Things happen *to* them; they never choose | Give them a goal per beat and a choice at each marker |
 | **Episodic list** | "And then… and then…" montage of features | Rebuild as a causal chain; cut unlinked beats |
 | **Telling not showing** | VO explains feelings; talking head throughout | Convert the key beats to shown moments with physical reactions |
 | **Backstory dump** | Opens with "Ever since I was a kid…" | Show the present-day effect; reveal the cause in the dip |
@@ -455,5 +462,5 @@ Score 1 point per **yes**. Ship at 21+/25 for 30s or longer (24+/26 for serials,
 | **Crisis = climax confusion (60s+)** | The worst moment and the win happen together | Separate them: crisis → dip → threshold → climax |
 | **Over-long resolution** | 8s of happy montage after the payoff | Cut to one mirror image and the CTA |
 | **Lecture theme** | The theme is spoken as a moral | Let the climax action prove it; at most one line of theme, near the end |
-| **Inconsistent character** | Protagonist acts against her established traits to serve the plot | Give the action to a sidekick, or establish the trait earlier |
+| **Inconsistent character** | Protagonist acts against their established traits to serve the plot | Give the action to a sidekick, or establish the trait earlier |
 | **Serial dead-end** | Episode ends resolved or calm | End on a reversal, a threat or a revealed secret |
