@@ -183,6 +183,9 @@ How to work on it:
 - A Google Doc of the brief, created through the account's `googledocs` connection (already connected; tool `googledocs:GOOGLEDOCS_CREATE_DOCUMENT_MARKDOWN`).
 - One **production handoff package** per script. An LLM matches each script to a locked Graphed video style (`human-ugc`, `street-interview`, `fruit-kitchen`, `storybook-clay`, `crochet-cozy`, `retro-rpg`, or `custom`). Each package includes a ready-to-paste Claude Code command.
 - A `.txt` per script.
+- **Live-demo rule:** concepts whose format needs the real product on camera (demo, live call, screen recording, tutorial, walkthrough, unboxing) never go to a generated style. They get a `live-shoot` crew brief with a shot list that marks every product moment as a real recording.
+- Fruit Kitchen is only used for food businesses; this is checked against the brand's category.
+- The run page has a **Rebuild handoffs** button, which redoes the packages without making a new Google Doc.
 
 **Brands** (`/brands`):
 - A profile per brand: voice, claims we can't make, words it never says, past winners and losers, notes. Every run reads it.
@@ -198,7 +201,7 @@ How to work on it:
 - Checkpoint 3 was approved from the command line (`cli`, 22 Dec 10:20 UTC).
 - The worker then ran `deliver` in 16s for $0.02. Outputs:
   - the brief;
-  - 3 handoffs (1 `fruit-kitchen`, 2 `human-ugc`);
+  - 3 handoffs, after a rebuild under the live-demo rule: 1 `fruit-kitchen`, 1 `human-ugc`, 1 `live-shoot` ("Try to Break It");
   - Google Doc https://docs.google.com/document/d/1XOZV4BWGiq99uU9vvYrXwxDEPHZl4V9-d7Xaxgjw0ZU/edit
 - An earlier direct test of delivery left a second copy of the doc in Drive (`1X6RHAAR2DdLCP6GGlmel4cboIzU4pRYaadfrkKvK854`). It can be deleted.
 
