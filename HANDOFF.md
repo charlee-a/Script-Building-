@@ -152,11 +152,15 @@ Each stage writes structured JSON to Postgres. Every claim keeps its **source id
 
 ## 5. The app: built and deployed (status 22 Dec 2026)
 
-**Where the code lives:** the Graphed project **`script-builder`**, not this GitHub repo. Its git remote is
-`https://graphed.code.storage/act_01m6emm99qtsc7szhsmn0tpda3/script-builder.git`, and every deploy pushes to it.
-- To work on it, run `graphed clone script-builder sbc --account act_01m6emm99qtsc7szhsmn0tpda3` in the Graphed MCP sandbox.
-- **Commit and push after every change.** The sandbox wipes its files after 15 idle minutes, and worker restarts have lost uncommitted files.
-- The app's `README.md` describes the pipeline and its layout. This container can't reach `api.graphed.com`, so the code isn't mirrored here.
+**Where the code lives:** in two places.
+- The Graphed project **`script-builder`**. Its git remote is `https://graphed.code.storage/act_01m6emm99qtsc7szhsmn0tpda3/script-builder.git`, and every deploy pushes to it.
+- A copy in this repo under **`app/`**, transferred through Graphed storage now that `api.graphed.com` is allowed. Refresh the copy after app changes.
+
+How to work on it:
+- In the Graphed MCP sandbox, run `graphed clone script-builder sbc --account act_01m6emm99qtsc7szhsmn0tpda3`.
+- **Commit and push after every change.** The sandbox wipes its files after 15 idle minutes.
+- For the type-check, `next build` and `graphed deploy`, use a larger paid sandbox (`cpu 4, memory 8`).
+- `app/knowledge/` is the copy embedded in the app. The root `knowledge/` is kept identical to it.
 
 **Live dashboard:** `https://svc-d6n9k81pyrv7t4qy.graphed.cloud`. It is private behind the Graphed login, for members of the account.
 

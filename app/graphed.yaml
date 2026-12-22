@@ -1,0 +1,39 @@
+slug: script-builder
+name: Script Builder
+
+# Scaffold provenance. Stripped on deploy and never sent to the server.
+scaffold:
+  name: base
+  version: 0.2.0
+
+databases:
+  primary:
+    env: DATABASE_URL
+
+release:
+  command: npm run db:migrate
+  timeout_seconds: 600
+  retries: 1
+
+services:
+  dashboard:
+    command: node packages/dashboard/.next/standalone/packages/dashboard/server.js
+    port: 3000
+    healthcheck: /api/health
+    # Services are private by default — reaching this dashboard requires
+    # Graphed authentication. Opt specific routes into public access
+    # explicitly (e.g. webhooks), never the whole app:
+    #   public:
+    #     paths:
+    #       - ^/api/webhooks/.*
+
+jobs:
+  # Claims one queued run (lease) and runs its research stages. A crashed run's lease
+  # expires after 15 minutes and the next tick resumes it from the first unfinished stage.
+  worker:
+    command: npm run job:worker
+    schedule:
+      cron: "*/5 * * * *"
+      timezone: UTC
+    timeout_seconds: 3600
+    retries: 0
