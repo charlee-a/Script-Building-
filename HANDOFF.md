@@ -317,8 +317,18 @@ Code: Graphed git `main` (latest commits `9808bca` … `0f5068c`). **Not yet mir
 3. ~~Test the untested tool refs (organic search, transcripts, comments, Reddit, reviews) with `catalog detail` and one live call each. Record their schemas here.~~ **Done 21 Dec 2026** (section 3, "More tool refs").
 4. ~~Build stages 0–4 (research) and run them on Loman. Check that competitor discovery returns Slang AI, Hostie and VoiceBit.~~ **Done 21 Dec 2026** (section 4b). Report: `research/loman-ai-2612211220j3xz.md`.
 5. ~~Build stages 5–9 with the knowledge files embedded as the prompt pack. Run guided on Loman and review with the user.~~ **Built and run 21 Dec 2026** (section 4c). Open items: mirror the new code into `app/`; review the Loman scripts with the user; prompt caching to cut cost.
-6. Delivery: `graphed connect googledocs`, the `.txt` export, the video handoff (inspect the target input formats first).
-7. Worker plus autopilot mode plus per-brand schedules. Deploy. Run autopilot on Loman end to end.
+6. ~~Delivery~~ **Done 22 Dec 2026** (built by the "Script builder workflow for advertising" session; Graphed git `c99a73d`). Covers the run brief page, the Google Doc through the `googledocs` connection (`con_01maf5ffsmntj054dbr95as8en`, tool `googledocs:GOOGLEDOCS_CREATE_DOCUMENT_MARKDOWN` taking `title` plus `markdown_text`), Markdown and `.txt` downloads, and one production handoff per script. Rules for handoffs:
+   - Live-demo formats go to a live shoot with a crew brief, never to a generated style.
+   - Fruit Kitchen is for food businesses only.
+   - The UGC Studio app (`moze-ugc-studio`) takes `brandId`, `title`, `script` (spoken lines), `mode`, `gates`, `cap` and `note` at `POST /api/videos`. It needs a brand profile there first, and it only does one person talking to their own phone.
+7. ~~Worker plus autopilot mode plus per-brand schedules~~ **Done 22 Dec 2026.** The worker queues due schedules (`enqueueDueSchedules`), and the Brands page holds schedule settings and "run now". **Autopilot run `2612222040hxhr` on Loman ran end to end with no human** in 24 min (20:40 to 21:04 UTC) for $5.72:
+   - Research, then the three checkpoints approved by autopilot, then delivery: the brief, a Google Doc (`1LFowPRrj20y18VLGr2ZV74wstNRfFkOB-x0HOm_YrPk`) and the handoffs.
+   - Scripts: Worst Caller Gauntlet (30s, demo) passed, and My Regulars Would Hate It (15s, testimonial) passed. **The Phone Kid (60s skit) stayed below the bar after 3 versions** (Schwartz 31/32, but critical item 18 failed: an unsupported claim).
+   - **Two bugs found and fixed (Graphed git `d093283`, deployed):**
+     - Style picks were matched to scripts by list position, so they landed on the wrong scripts (The Phone Kid got the testimonial's style). They are now matched by script id (`S<id>`).
+     - Scripts below the bar were handed off to production. Now only scripts that passed QA get a handoff; the rest are logged as held for a human.
+   - Handoffs were rebuilt: Worst Caller Gauntlet goes to a live shoot, My Regulars Would Hate It goes to `human-ugc`, and The Phone Kid is held.
+   - **Open:** no brand has a schedule set yet (`brands.schedule` is null for Loman). Set one on the Brands page to turn on recurring runs.
 8. Repo-side Claude Code skill (`.claude/skills/script-builder/`) that can run the same pipeline interactively by calling the deployed app or the Graphed CLI.
 
 ## 6. Resuming in a new session
